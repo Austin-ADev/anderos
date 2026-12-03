@@ -18,6 +18,7 @@ void move_cursor();
 int strcmp(char *s1, char *s2);
 void scroll_screen();
 void print_char(char c);
+char poll_key();
 void clear_screen();
 void print_string(const char *str);
 void print_int(unsigned int n);

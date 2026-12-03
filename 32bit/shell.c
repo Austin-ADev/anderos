@@ -85,14 +85,58 @@ void shell_main() {
             draw_rectangle(10, 30, 300, 150, true, 1, 4);
             draw_string("AnderOS UI Engine", 10, 10, 4);
 
+            int message = 0;
+
+            Button button1 = {
+                .x = 50, .y = 50, .w = 100, .h = 30,
+                .text = "Play",
+                .borderColor = 15, .fillColor = 1,
+                .hoverBorderColor = 15, .hoverFillColor = 4,
+                .pressBorderColor = 4, .pressFillColor = 15,
+                .was_clicked = 0, .was_left_down = 0
+            };
+
+            Button button2 = {
+                .x = 170, .y = 50, .w = 100, .h = 30,
+                .text = "Quit",
+                .borderColor = 15, .fillColor = 1,
+                .hoverBorderColor = 15, .hoverFillColor = 4,
+                .pressBorderColor = 4, .pressFillColor = 15,
+                .was_clicked = 0, .was_left_down = 0
+            };
+
+            TextBox name_box = {
+                .x = 50, .y = 120, .w = 200, .h = 20,
+                .text = "",
+                .text_len = 0,
+                .is_focused = 0,
+                .borderColor = 15, .fillColor = 0,
+                .focusBorderColor = 2, .focusFillColor = 0, .textColor = 4
+            };
+
             esc_pressed = 0;
 
             while (1) {
                 ui_hovered = 0; // Reset hover for this frame
 
                 // Draw UI
-                draw_button(50, 50, 100, 30, 15, 1, 15, 4, 4, 15); 
-                draw_string("Click Me", 60, 60, 15); 
+
+                draw_button(&button1);
+                draw_button(&button2);
+                draw_textbox(&name_box);
+
+                if (button1.was_clicked) {
+                    message = 1;
+                }
+                if (button2.was_clicked) {
+                    message = 2;
+                }
+
+                if (message == 1) {
+                    draw_string("Game Started!", 50, 120, 2);
+                } else if (message == 2) {
+                    draw_string("Quitting...", 50, 120, 4);
+                }
 
                 // Render mouse (this calls mouse_handler inside)
                 render_mouse();

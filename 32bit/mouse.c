@@ -112,7 +112,7 @@ void mouse_handler() {
 }
 
 // 2 = transparent, 0 = black (outline), 15 = white (fill)
-unsigned char mouse_texture[8][8] = {
+unsigned char mouse_texture_default[8][8] = {
     {0, 0, 2, 2, 2, 2, 2, 2},
     {0, 15, 0, 2, 2, 2, 2, 2},
     {0, 15, 15, 0, 2, 2, 2, 2},
@@ -134,6 +134,17 @@ unsigned char mouse_texture_hover[8][8] = {
     {2, 2, 0, 0, 0, 0, 0, 2},
 };
 
+unsigned char mouse_texture_press[8][8] = {
+    {2, 2, 2, 2, 2, 2, 2, 2},
+    {2, 2, 0, 0, 0, 2, 2, 2},
+    {2, 2, 0, 15, 0, 2, 2, 2},
+    {2, 0, 0, 15, 0, 0, 0, 0},
+    {0, 15, 0, 15, 15, 15, 15, 0},
+    {0, 15, 15, 15, 15, 15, 15, 0},
+    {2, 0, 15, 15, 15, 15, 15, 0},
+    {2, 2, 0, 0, 0, 0, 0, 2},
+};
+
 void get_mouse_texture(int x, int y) {
     volatile unsigned char *vga = (volatile unsigned char *)0xA0000;
     
@@ -147,7 +158,7 @@ void get_mouse_texture(int x, int y) {
             } else if (ui_hovered) {
                 color = mouse_texture_hover[row][col];
             } else {
-                color = mouse_texture[row][col];
+                color = mouse_texture_default[row][col];
             }
             
             if (color != 2) { // 2 is transparent

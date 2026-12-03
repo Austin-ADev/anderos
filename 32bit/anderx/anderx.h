@@ -6,7 +6,36 @@
 #define false 0
 #endif 
 
-int draw_button(int x, int y, int w, int h, unsigned char borderColor, unsigned char fillColor, unsigned char hoverBorderColor, unsigned char hoverFillColor, unsigned char pressBorderColor, unsigned char pressFillColor);
+// int draw_button(int x, int y, int w, int h, const char *str, unsigned char textColor, unsigned char borderColor, unsigned char fillColor, unsigned char hoverBorderColor, unsigned char hoverFillColor, unsigned char pressBorderColor, unsigned char pressFillColor);
+// Button struct
+typedef struct {
+    int x, y, w, h;
+    const char *text;
+    
+    // Colors
+    unsigned char borderColor, fillColor;
+    unsigned char hoverBorderColor, hoverFillColor;
+    unsigned char pressBorderColor, pressFillColor;
+    
+    // Internal State
+    int was_clicked;
+    int was_left_down; // Used for edge detection
+} Button;
 
+void draw_button(Button *btn);
+
+typedef struct {
+    int x, y, w, h;
+    char text[64];
+    int text_len;
+    int is_focused;
+    
+    // Colors
+    unsigned char borderColor, fillColor;
+    unsigned char focusBorderColor, focusFillColor;
+    unsigned char textColor;
+} TextBox;
+
+void draw_textbox(TextBox *tb);
 
 #endif 

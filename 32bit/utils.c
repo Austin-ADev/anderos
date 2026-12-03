@@ -151,6 +151,20 @@ void print_char(char c) {
     }
 }
 
+char poll_key() {
+    unsigned char status = inb(0x64);
+    
+    // If data is available AND it's from the keyboard
+    if ((status & 1) && !(status & 0x20)) {
+        unsigned char scancode = inb(0x60);
+        
+        if (scancode < 128) { // Only key presses, not releases
+            return keyboard_map[scancode];
+        }
+    }
+    return 0; // No key pressed
+}
+
 void clear_screen() {
     volatile char *video = (volatile char*) 0xB8000;
 
