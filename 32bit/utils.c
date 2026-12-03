@@ -1,0 +1,211 @@
+#include "utils.h"
+
+int cursor_x = 0;  
+int cursor_y = 0;
+
+unsigned char inb(unsigned short port) {
+    unsigned char result;
+    __asm__ volatile ("inb %1, %0" : "=a"(result) : "dN"(port));
+    return result;
+}
+
+void outb(unsigned short port, unsigned char data) {
+    __asm__ volatile ("outb %0, %1" : : "a"(data), "dN"(port));
+}
+
+unsigned char input(unsigned short port) {
+    unsigned char ret;
+    __asm__ volatile ("inb %1, %0" : "=a"(ret) : "dN"(port));
+    return ret;
+}
+
+void delay_1s() {
+    volatile unsigned int i;
+    // Tune this constant to your CPU/QEMU speed.
+    // Start with a value like 100000000 and adjust.
+    for (i = 0; i < 100000000; i++) {}
+}
+
+void beep_1000hz() {
+    outb(0x43, 0xB6);
+    outb(0x42, 1193 & 0xFF);
+    outb(0x42, (1193 >> 8) & 0xFF);
+    outb(0x61, inb(0x61) | 3);   // start
+    delay_1s();
+    outb(0x61, inb(0x61) & 0xFC); // stop
+}   
+
+char keyboard_map[128] = {
+    [0x1B] = '\e',  // Enter
+    [0x0E] = '\b', // Backspace
+    [0x1C] = '\n', // Enter
+    [0x39] = ' ',  // Space
+    [0x1E] = 'a',
+    [0x30] = 'b', 
+    [0x2E] = 'c', 
+    [0x20] = 'd', 
+    [0x12] = 'e',
+    [0x21] = 'f', 
+    [0x22] = 'g', 
+    [0x23] = 'h', 
+    [0x17] = 'i', 
+    [0x24] = 'j',
+    [0x25] = 'k', 
+    [0x26] = 'l', 
+    [0x32] = 'm', 
+    [0x31] = 'n', 
+    [0x18] = 'o',
+    [0x19] = 'p', 
+    [0x10] = 'q', 
+    [0x13] = 'r', 
+    [0x1F] = 's', 
+    [0x14] = 't',
+    [0x16] = 'u', 
+    [0x2F] = 'v', 
+    [0x11] = 'w', 
+    [0x2D] = 'x', 
+    [0x15] = 'y',
+    [0x2C] = 'z'
+};
+
+
+// Utils
+
+char get_key() {
+    while (1) {
+        unsigned char status = inb(0x64);
+        
+        // If data is available (bit 0) AND it's from the keyboard (bit 5 is 0)
+        if ((status & 1) && !(status & 0x20)) {
+            unsigned char scancode = inb(0x60);
+            
+            if (scancode >= 128) {
+                return 0; // Ignore key releases
+            }
+            return keyboard_map[scancode];
+        }
+    }
+}
+
+void move_cursor() {
+    unsigned short pos = (cursor_y * 80) + cursor_x;
+    outb(0x3D4, 14);
+    outb(0x3D5, pos >> 8);
+    outb(0x3D4, 15);
+    outb(0x3D5, pos & 0xFF);
+
+}
+
+int strcmp(char *s1, char *s2) {
+    while (*s1 != '\0' && *s1 == *s2) {
+        s1++;
+        s2++;
+    }
+
+    if (*s1 == *s2) {
+        return 0;
+    } else {
+        return 1;
+    }
+}
+
+void scroll_screen() {
+    volatile char *video = (volatile char*) 0xB8000;
+
+    // Move every row up by one
+    for (int i = 0; i < 80 * 24 * 2; i++) {
+        video[i] = video[i + 160]; 
+    }
+
+    // Clear the last row
+    for (int i = 80 * 24 * 2; i < 80 * 25 * 2; i += 2) {
+        video[i] = ' ';
+        video[i + 1] = 0x07;
+    }
+
+    // Keep cursor on the last row
+    cursor_y = 24;
+}
+
+void print_char(char c) {
+    volatile char *video = (volatile char*) 0xB8000;
+
+    if (c == '\n') {
+        cursor_x = 0;
+        cursor_y++;
+    } else {
+        int offset = (cursor_y * 80 + cursor_x) * 2;
+        video[offset] = c;
+        video[offset + 1] = 0x07;
+        cursor_x++;
+
+        if (cursor_x >= 80) {
+            cursor_x = 0;
+            cursor_y++;
+        }
+    }
+    move_cursor();
+
+    if (cursor_y >= 25) {
+        scroll_screen();
+    }
+}
+
+void clear_screen() {
+    volatile char *video = (volatile char*) 0xB8000;
+
+    for (int i = 0; i < 80 * 25 * 2; i += 2) {
+        video[i] = ' ';
+        video[i + 1] = 0x07;
+    }
+    cursor_x = 0;
+    cursor_y = 0;
+
+    move_cursor();
+}
+
+void print_string(const char *str) {
+    while (*str != '\0') {
+        print_char(*str);
+        str++;
+    }
+}
+
+void print_int(unsigned int n) {
+    char buf[12];
+    int i = 0;
+    if (n == 0) { print_char('0'); return; }
+    while (n > 0) {
+        buf[i++] = '0' + (n % 10);
+        n /= 10;
+    }
+    while (i > 0) {
+        print_char(buf[--i]);
+    }
+}
+
+void wait_for_keypress() {
+    while (1) {
+        char c = get_key();
+        if (c != 0) {
+            break; // It's a real key press, break the loop!
+        }
+    }
+}
+
+int point_in_rect(int px, int py, int x, int y, int w, int h) {
+    return px >= x && px < x + w && py >= y && py < y + h;
+}   
+
+// Custom Commands:
+
+void reboot() {
+    outb(0x64, 0xFE); // Send reset command to keyboard controller
+}
+
+void uptime() {
+    unsigned int *ticks = (unsigned int *)0x046C;
+    print_string("Uptime Since Boot (18.2 tps): ");
+    print_int(*ticks); // Now it reads all 32 bits!
+    print_string(" ticks\n");
+}
