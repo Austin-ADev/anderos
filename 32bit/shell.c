@@ -2,6 +2,7 @@
 #include "mouse.h"
 #include "andgdi/andgdi.h"
 #include "anderx/anderx.h"
+#include "icons.h"
 
 void mouse_init(void);
 
@@ -102,16 +103,36 @@ void shell_main() {
                 .borderColor = 15, .fillColor = 1,
                 .hoverBorderColor = 15, .hoverFillColor = 4,
                 .pressBorderColor = 4, .pressFillColor = 15,
+                .textColor = 0, .textHoverColor = 2, .textPressColor = 0,
+                .textColor = 0, .textHoverColor = 2, .textPressColor = 0,
                 .was_clicked = 0, .was_left_down = 0
             };
 
             TextBox name_box = {
                 .x = 50, .y = 120, .w = 200, .h = 20,
-                .text = "",
+                .text = "you can type here!",
                 .text_len = 0,
                 .is_focused = 0,
                 .borderColor = 15, .fillColor = 0,
                 .focusBorderColor = 2, .focusFillColor = 0, .textColor = 4
+            };
+
+            Label label_test = {
+                .x = 50, .y = 85,
+                .text = "This is a Label Test",
+                .textColor = 2,
+            };
+
+            IconButton icon_button_test = {
+                .x = 85, .y = 90,
+                .w = 12, .h = 12, // Made it 20x20 so the 8x8 icon fits nicely
+                .iconW = 8, .iconH = 8, // <--- Define the size here!
+                .icon = (unsigned char *)close_icon, 
+                .iconHover = (unsigned char *)minimize_icon,
+                .iconPress = (unsigned char *)maximize_icon,
+                .borderColor = 0, .hoverBorderColor = 0, .pressBorderColor = 0,
+                .fillColor = 4, .hoverFillColor = 6, .pressFillColor = 1,
+                .was_clicked = 0, .was_left_down = 0
             };
 
             esc_pressed = 0;
@@ -124,6 +145,8 @@ void shell_main() {
                 draw_button(&button1);
                 draw_button(&button2);
                 draw_textbox(&name_box);
+                draw_label(&label_test);
+                draw_icon_button(&icon_button_test);
 
                 if (button1.was_clicked) {
                     message = 1;
@@ -133,7 +156,7 @@ void shell_main() {
                 }
 
                 if (message == 1) {
-                    draw_string("Game Started!", 50, 120, 2);
+                    button1.text == "Click!";
                 } else if (message == 2) {
                     draw_string("Quitting...", 50, 120, 4);
                 }

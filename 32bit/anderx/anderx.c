@@ -2,6 +2,7 @@
 #include "../andgdi/andgdi.h"
 #include "../mouse.h"
 #include "../utils.h"
+#include "../icons.h"
 
 // UI elements from primitive functions in AndGDI!
 
@@ -9,6 +10,7 @@
 
 void draw_button(Button *btn) {
     btn->was_clicked = 0;
+    unsigned char text_color;
 
     int hovered = point_in_rect(mouse_x, mouse_y, btn->x, btn->y, btn->w, btn->h);
 
@@ -22,10 +24,13 @@ void draw_button(Button *btn) {
 
     if (hovered && mouse_left) {
         draw_rectangle(btn->x, btn->y, btn->w, btn->h, true, btn->pressBorderColor, btn->pressFillColor);
+        text_color = btn->textPressColor;
     } else if (hovered) {
         draw_rectangle(btn->x, btn->y, btn->w, btn->h, true, btn->hoverBorderColor, btn->hoverFillColor);
+        text_color = btn->textHoverColor;
     } else {
         draw_rectangle(btn->x, btn->y, btn->w, btn->h, true, btn->borderColor, btn->fillColor);
+        text_color = btn->textColor;
     }
 
     int len = 0;
@@ -34,10 +39,64 @@ void draw_button(Button *btn) {
     int text_x = btn->x + (btn->w - (len * 8)) / 2;
     int text_y = btn->y + (btn->h - 8) / 2;
     
-    draw_string(btn->text, text_x, text_y, 15);
+    draw_string(btn->text, text_x, text_y, text_color);
 
     // Save mouse state for the next frame's edge detection
     btn->was_left_down = mouse_left;
+}
+
+void draw_icon_button(IconButton *icnbtn) {
+    icnbtn->was_clicked = 0;
+    volatile unsigned char *vga = (volatile unsigned char *)0xA0000;
+
+    int hovered = point_in_rect(mouse_x, mouse_y, icnbtn->x, icnbtn->y, icnbtn->w, icnbtn->h);
+
+    if (hovered) {
+        ui_hovered = 1;
+        if (mouse_left && !icnbtn->was_left_down) {
+            icnbtn->was_clicked = 1;
+        }
+    }
+
+    if (hovered && mouse_left) {
+        draw_rectangle(icnbtn->x, icnbtn->y, icnbtn->w, icnbtn->h, true, icnbtn->pressBorderColor, icnbtn->pressFillColor);
+    } else if (hovered) {
+        draw_rectangle(icnbtn->x, icnbtn->y, icnbtn->w, icnbtn->h, true, icnbtn->hoverBorderColor, icnbtn->hoverFillColor);
+    } else {
+        draw_rectangle(icnbtn->x, icnbtn->y, icnbtn->w, icnbtn->h, true, icnbtn->borderColor, icnbtn->fillColor);
+    }
+
+    // 1. Select the correct 1D icon pointer
+    unsigned char *current_icon;
+    if (hovered && mouse_left)
+        current_icon = icnbtn->iconPress;
+    else if (hovered)
+        current_icon = icnbtn->iconHover;
+    else
+        current_icon = icnbtn->icon;
+
+    // 2. Calculate the centered starting position for the icon
+    int start_x = icnbtn->x + (icnbtn->w - icnbtn->iconW) / 2;
+    int start_y = icnbtn->y + (icnbtn->h - icnbtn->iconH) / 2;
+
+    // 3. Draw the dynamic icon
+    for (int row = 0; row < icnbtn->iconH; row++) {
+        for (int col = 0; col < icnbtn->iconW; col++) {
+            
+            // Flattened 1D array math!
+            unsigned char color = current_icon[row * icnbtn->iconW + col]; 
+            
+            if (color != 2) { // 2 = transparent
+                int sx = start_x + col;
+                int sy = start_y + row;
+                if (sx >= 0 && sx < 320 && sy >= 0 && sy < 200) {
+                    vga[sy * 320 + sx] = color;
+                }
+            }
+        }
+    }
+
+    icnbtn->was_left_down = mouse_left;
 }
 
 void draw_textbox(TextBox *tb) {
@@ -96,6 +155,7 @@ void draw_textbox(TextBox *tb) {
     }
 }
 
-draw_label()
+void draw_label(Label *lb) {
+    draw_string(lb->text, lb->x, lb->y, lb->textColor);
+}
 
-// DO THIS NEXT

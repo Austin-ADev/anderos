@@ -3,6 +3,7 @@
 #include "andgdi/andgdi.h"
 #include "anderx/anderx.h"
 #include "shell.h"
+#include "icons.h"
 
 
 
