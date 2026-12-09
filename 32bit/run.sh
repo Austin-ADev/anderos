@@ -1,5 +1,7 @@
 #!/bin/bash
 
+cd bin/
+
 qemu-system-x86_64 \
   -audiodev pa,id=speaker \
   -machine pcspk-audiodev=speaker \

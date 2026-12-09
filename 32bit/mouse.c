@@ -1,5 +1,6 @@
 #include "mouse.h"
 #include "utils.h"
+#include "anderx/themes.h"
 
 
 #define MOUSE_DATA_PORT 0x60
@@ -159,6 +160,11 @@ void get_mouse_texture(int x, int y) {
                 color = mouse_texture_hover[row][col];
             } else {
                 color = mouse_texture_default[row][col];
+            }
+
+            if (active_theme == &theme_dark) {
+                if (color == 0) color = 15;
+                else if (color == 15) color = 0;
             }
             
             if (color != 2) { // 2 is transparent

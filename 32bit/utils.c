@@ -165,6 +165,18 @@ char poll_key() {
     return 0; // No key pressed
 }
 
+void *strcpy(char *dst, const char *src) {
+    while ((*dst++ = *src++)) ;
+    return dst - 1;
+}   
+
+void *memset(void *dst, int c, unsigned int len) {
+    unsigned char *d = (unsigned char *)dst;
+    while (len--)
+        *d++ = (unsigned char)c;
+    return dst;
+}  
+
 void clear_screen() {
     volatile char *video = (volatile char*) 0xB8000;
 

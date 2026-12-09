@@ -46,11 +46,6 @@ void set_mode_13h() {
 
     // Color Index
 
-    outb(0x3C8, 4);  // Red
-    outb(0x3C9, 63); // Max red
-    outb(0x3C9, 0);  // No green
-    outb(0x3C9, 0);  // No blue
-
     outb(0x3C8, 0);  // Black
     outb(0x3C9, 0);  // 0 red
     outb(0x3C9, 0);  // 0 green
@@ -61,25 +56,80 @@ void set_mode_13h() {
     outb(0x3C9, 0);  // No green
     outb(0x3C9, 63);  // Max blue
 
-    outb(0x3C8, 15);  // White
-    outb(0x3C9, 63); // Max red
-    outb(0x3C9, 63);  // Max green
-    outb(0x3C9, 63);  // Max blue
-
     outb(0x3C8, 2);  // Green
     outb(0x3C9, 0); // No red
-    outb(0x3C9, 63);  // Max green
+    outb(0x3C9, 42);  // Max green
     outb(0x3C9, 0);  // No blue
 
-    outb(0x3C8, 6);  // Brown
-    outb(0x3C9, 63); // Max red
+    outb(0x3C8, 3);   // Cyan
+    outb(0x3C9, 0);   // No red
     outb(0x3C9, 63);  // Max green
+    outb(0x3C9, 63);  // Max blue   
+
+    outb(0x3C8, 4);  // Red
+    outb(0x3C9, 63); // Max red
+    outb(0x3C9, 0);  // No green
     outb(0x3C9, 0);  // No blue
 
     outb(0x3C8, 5);  // Purple
     outb(0x3C9, 63); // Max red
     outb(0x3C9, 0);  // No green
     outb(0x3C9, 63);  // Max blue
+
+    outb(0x3C8, 6);  // Brown
+    outb(0x3C9, 42); // Max red
+    outb(0x3C9, 21);  // Max green
+    outb(0x3C9, 0);  // No blue
+
+    outb(0x3C8, 7);   // Light Gray
+    outb(0x3C9, 42);  // Max red
+    outb(0x3C9, 42);  // Max green
+    outb(0x3C9, 42);  // Max blue
+
+    outb(0x3C8, 8);   // Gray
+    outb(0x3C9, 31);  // Half red
+    outb(0x3C9, 31);  // Half green
+    outb(0x3C9, 31);  // Half blue
+    
+    outb(0x3C8, 9);   // Light Blue
+    outb(0x3C9, 31);  // Half red
+    outb(0x3C9, 31);  // Half green
+    outb(0x3C9, 63);  // Max blue
+    
+    outb(0x3C8, 10);  // Light Green
+    outb(0x3C9, 21);  // Half red
+    outb(0x3C9, 63);  // Max green
+    outb(0x3C9, 21);  // Half blue
+    
+    outb(0x3C8, 11);  // Light Cyan
+    outb(0x3C9, 31);  // Half red
+    outb(0x3C9, 63);  // Max green
+    outb(0x3C9, 63);  // Max blue
+    
+    outb(0x3C8, 12);  // Light Red
+    outb(0x3C9, 63);  // Max red
+    outb(0x3C9, 31);  // Half green
+    outb(0x3C9, 31);  // Half blue
+    
+    outb(0x3C8, 13);  // Light Magenta
+    outb(0x3C9, 63);  // Max red
+    outb(0x3C9, 31);  // Half green
+    outb(0x3C9, 63);  // Max blue
+    
+    outb(0x3C8, 14);  // Yellow
+    outb(0x3C9, 63);  // Max red
+    outb(0x3C9, 63);  // Max green
+    outb(0x3C9, 0);  // No blue
+
+    outb(0x3C8, 15);  // White
+    outb(0x3C9, 63); // Max red
+    outb(0x3C9, 63);  // Max green
+    outb(0x3C9, 63);  // Max blue
+
+    outb(0x3C8, 19);  // Darker Gray
+    outb(0x3C9, 13); // not much red
+    outb(0x3C9, 13);  // not much green
+    outb(0x3C9, 13);  // not much blue
 }
 
 void set_mode_03h() {
@@ -188,7 +238,7 @@ void clear_graphics() {
     for (int i = 0; i < 65536; i++) {
         vga[i] = 0; // Fill the ENTIRE 64KB with black
     }
-}
+} 
 
 void draw_rectangle(int x, int y, int w, int h, _Bool isFilled, unsigned char borderColor, unsigned char fillColor) {
     volatile unsigned char *vga = (volatile unsigned char *)0xA0000;
