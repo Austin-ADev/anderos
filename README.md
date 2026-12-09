@@ -32,7 +32,7 @@ While most operating systems are distributed with such tools, they are not thems
 (Thanks for the description, [OSDev Wiki](https://wiki.osdev.org/Introduction)!)
 
 ## Back to AnderOS:
-I've done a good bit of researching, and I started off with a really basic 16 bit operating system, written in `asm`. It is just a shell, but it helped deepen my understanding of how operating systems work. You can view it in the [/16bit](16bit-real-time/) directory.
+I've done a good bit of researching, and I started off with a really basic 16 bit operating system, written in `asm`. It is just a shell, but it helped deepen my understanding of how operating systems work. You can view it in the [/16bit-real-time](/../../tree/16bit-real-time/) branch.
 
 I then swapped to 32 bit `protected mode` which gives more memory management and protectment capibilities to the `CPU`. It also typically adds `privilege rings (0-3)`, which restricts processes from doing things they shouldn't. The "protected" part comes from the CPU being able to prevent one process accessing other memory illegally, which is where the kernel rings (0-3) come in.
 
