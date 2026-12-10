@@ -10,41 +10,46 @@
 #define NULL 0
 #endif
 
-// We need outb to talk to VGA hardware
-void outb(unsigned short port, unsigned char data);
-
-unsigned char inb(unsigned short port);
-
-// The functions kernel.c is allowed to call
-void init_gui();
+typedef struct {
+    volatile unsigned int *pixels;
+    unsigned int width;
+    unsigned int height;
+    unsigned int pitch;
+} Framebuffer;
 
 enum {
-    COL_BLACK       = 0,
-    COL_BLUE        = 1,
-    COL_GREEN       = 2,
-    COL_CYAN        = 3,
-    COL_RED         = 4,
-    COL_PURPLE      = 5,
-    COL_BROWN       = 6,
-    COL_LIGHT_GRAY  = 7,
-    COL_GRAY        = 8,
-    COL_LIGHT_BLUE  = 9,
-    COL_LIGHT_GREEN = 10,
-    COL_LIGHT_CYAN  = 11,
-    COL_LIGHT_RED   = 12,
-    COL_MAGENTA     = 13,
-    COL_YELLOW      = 14,
-    COL_WHITE       = 15,
-    COL_DARK_GRAY = 19,
-};   
+    COL_BLACK       = 0x00000000,
+    COL_BLUE        = 0x000000FF,
+    COL_GREEN       = 0x0000FF00,
+    COL_CYAN        = 0x0000FFFF,
+    COL_RED         = 0x00FF0000,
+    COL_PURPLE      = 0x00FF00FF,
+    COL_BROWN       = 0x00804000,
+    COL_LIGHT_GRAY  = 0x00C0C0C0,
+    COL_GRAY        = 0x00808080,
+    COL_LIGHT_BLUE  = 0x008080FF,
+    COL_LIGHT_GREEN = 0x0080FF80,
+    COL_LIGHT_CYAN  = 0x0080FFFF,
+    COL_LIGHT_RED   = 0x00FF8080,
+    COL_MAGENTA     = 0x00FF80FF,
+    COL_YELLOW      = 0x00FFFF00,
+    COL_WHITE       = 0x00FFFFFF,
+    COL_DARK_GRAY   = 0x00404040,
+};  
 
-void exit_gui();
-void draw_rectangle(int x, int y, int w, int h, _Bool isFilled, unsigned char borderColor, unsigned char fillColor);
-void draw_circle(int x, int y, int r, _Bool isFilled, unsigned char borderColor, unsigned char fillColor);   
+void init_gui(Framebuffer fb);
 void clear_graphics();
 
-void draw_char(char c, int x, int y, unsigned char color);
-void draw_string(const char *str, int start_x, int y, unsigned char color);
-void draw_blinker(int x, int y, unsigned char color);
+void draw_pixel(int x, int y, unsigned int color);   
+void draw_char(char c, int x, int y, unsigned int color);
+void draw_string(const char *str, int start_x, int y, unsigned int color);
+void draw_blinker(int x, int y, unsigned int color);
+void draw_rectangle(int x, int y, int w, int h, _Bool isFilled, unsigned int borderColor, unsigned int fillColor);
+void draw_circle(int x, int y, int r, _Bool isFilled, unsigned int borderColor, unsigned int fillColor);
 
-#endif
+void draw_pixel(int x, int y, unsigned int color);
+unsigned int get_pixel(int x, int y);
+unsigned int fb_width(void);
+unsigned int fb_height(void);   
+
+#endif   

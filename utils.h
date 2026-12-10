@@ -32,4 +32,7 @@ int point_in_rect(int px, int py, int x, int y, int w, int h);
 void reboot();
 void uptime();
 
+void serial_init();
+void serial_write(const char *str);
+
 #endif

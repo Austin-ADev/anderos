@@ -20,7 +20,7 @@ void draw_button(Button *btn) {
             btn->was_clicked = 1;
     }
 
-    unsigned char fill, border, text_color;
+    unsigned int fill, border, text_color;
     if (hovered && mouse_left) {
         fill   = pick(btn->pressFillColor,   t->pressFillColor);
         border = pick(btn->pressBorderColor, t->pressBorderColor);
@@ -67,7 +67,7 @@ void draw_toggle_button(ToggleButton *tglbtn) {
     }
 
     const char *label;
-    unsigned char fill, border, text_color;
+    unsigned int fill, border, text_color;
 
     if (tglbtn->isActive) {
         label      = tglbtn->textActive;
@@ -119,8 +119,6 @@ void draw_toggle_icon_button(ToggleIconButton *tglicnbtn) {
 
     const Theme *t = active_theme;
 
-    volatile unsigned char *vga = (volatile unsigned char *)0xA0000;
-
     int hovered = point_in_rect(mouse_x, mouse_y, tglicnbtn->x, tglicnbtn->y, tglicnbtn->w, tglicnbtn->h);
 
     if (hovered && mouse_left && !tglicnbtn->was_left_down) {
@@ -129,7 +127,7 @@ void draw_toggle_icon_button(ToggleIconButton *tglicnbtn) {
     }
 
     // Get colors from theme, but still allowing overides
-    unsigned char fill, border;
+    unsigned int fill, border;
     if (tglicnbtn->isActive) {
         fill   = pick(tglicnbtn->activeFillColor,   t->activeFillColor);
         border = pick(tglicnbtn->activeBorderColor,   t->activeBorderColor);
@@ -149,7 +147,7 @@ void draw_toggle_icon_button(ToggleIconButton *tglicnbtn) {
     draw_rectangle(tglicnbtn->x, tglicnbtn->y, tglicnbtn->w, tglicnbtn->h, true, border, fill);
 
     // Pick icon based on if active state is true
-    unsigned char *current_icon;
+    unsigned int *current_icon;
 
     // Load with the right icon
     if (tglicnbtn->isActive)
@@ -171,7 +169,7 @@ void draw_toggle_icon_button(ToggleIconButton *tglicnbtn) {
 
     for (int row = 0; row < tglicnbtn->iconH; row++) {
         for (int col = 0; col < tglicnbtn->iconW; col++) {
-            unsigned char color = current_icon[row * tglicnbtn->iconW + col];
+            unsigned int color = current_icon[row * tglicnbtn->iconW + col];
 
             if (active_theme == &theme_dark) {
                 if (color == 0) {
@@ -186,7 +184,7 @@ void draw_toggle_icon_button(ToggleIconButton *tglicnbtn) {
                 int sx = start_x + col;
                 int sy = start_y + row;
                 if (sx >= 0 && sx < 320 && sy >= 0 && sy < 200)
-                    vga[sy * 320 + sx] = color;
+                draw_pixel(sx, sy, color);
             }
         }
     }
@@ -194,7 +192,7 @@ void draw_toggle_icon_button(ToggleIconButton *tglicnbtn) {
     tglicnbtn->was_left_down = mouse_left;
 }
 
-ToggleIconButton toggle_icon_button_new(int x, int y, int w, int h, unsigned char *icon, unsigned char *iconActive, int iconW, int iconH) {
+ToggleIconButton toggle_icon_button_new(int x, int y, int w, int h, unsigned int *icon, unsigned int *iconActive, int iconW, int iconH) {
     ToggleIconButton tglicnbtn;
     memset(&tglicnbtn, 0xFF, sizeof tglicnbtn);
     tglicnbtn.x = x;
@@ -215,8 +213,8 @@ ToggleIconButton toggle_icon_button_new(int x, int y, int w, int h, unsigned cha
 
 void draw_icon_button(IconButton *icnbtn) {
     icnbtn->was_clicked = 0;
+
     const Theme *t = active_theme;
-    volatile unsigned char *vga = (volatile unsigned char *)0xA0000;
 
     int hovered = point_in_rect(mouse_x, mouse_y, icnbtn->x, icnbtn->y, icnbtn->w, icnbtn->h);
 
@@ -226,7 +224,7 @@ void draw_icon_button(IconButton *icnbtn) {
             icnbtn->was_clicked = 1;
     }
     // Pick colors via theme
-    unsigned char fill, border;
+    unsigned int fill, border;
     if (hovered && mouse_left) {
         fill   = pick(icnbtn->pressFillColor,   t->pressFillColor);
         border = pick(icnbtn->pressBorderColor, t->pressBorderColor);
@@ -241,7 +239,7 @@ void draw_icon_button(IconButton *icnbtn) {
     draw_rectangle(icnbtn->x, icnbtn->y, icnbtn->w, icnbtn->h, true, border, fill);
 
     // Pick the icon
-    unsigned char *current_icon;
+    unsigned int *current_icon;
     if (hovered && mouse_left)
         current_icon = icnbtn->iconPress;
     else if (hovered)
@@ -254,7 +252,7 @@ void draw_icon_button(IconButton *icnbtn) {
 
     for (int row = 0; row < icnbtn->iconH; row++) {
         for (int col = 0; col < icnbtn->iconW; col++) {
-            unsigned char color = current_icon[row * icnbtn->iconW + col];
+            unsigned int color = current_icon[row * icnbtn->iconW + col];
 
             if (active_theme == &theme_dark) {
                 if (color == 0) color = 15;
@@ -264,14 +262,14 @@ void draw_icon_button(IconButton *icnbtn) {
                 int sx = start_x + col;
                 int sy = start_y + row;
                 if (sx >= 0 && sx < 320 && sy >= 0 && sy < 200)
-                    vga[sy * 320 + sx] = color;
+                draw_pixel(sx, sy, color);
             }
         }
     }
     icnbtn->was_left_down = mouse_left;
 }   
 
-IconButton icon_button_new(int x, int y, int w, int h, unsigned char *icon, int iconW, int iconH) {
+IconButton icon_button_new(int x, int y, int w, int h, unsigned int *icon, int iconW, int iconH) {
     IconButton icnbtn;
     memset(&icnbtn, 0xFF, sizeof icnbtn);
     icnbtn.x = x; icnbtn.y = y; icnbtn.w = w; icnbtn.h = h;
@@ -319,7 +317,7 @@ void draw_textbox(TextBox *tb) {
         }
     }
 
-    unsigned char fill, border, text_color;
+    unsigned int fill, border, text_color;
     if (tb->is_focused) {
         fill       = pick(tb->focusFillColor,   t->focusFillColor);
         border     = pick(tb->focusBorderColor, t->focusBorderColor);

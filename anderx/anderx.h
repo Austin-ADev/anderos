@@ -12,10 +12,10 @@ typedef struct {
     const char *text;
     
     // Colors
-    unsigned char borderColor, fillColor;
-    unsigned char hoverBorderColor, hoverFillColor;
-    unsigned char pressBorderColor, pressFillColor;
-    unsigned char textColor, textHoverColor, textPressColor;
+    unsigned int borderColor, fillColor;
+    unsigned int hoverBorderColor, hoverFillColor;
+    unsigned int pressBorderColor, pressFillColor;
+    unsigned int textColor, textHoverColor, textPressColor;
     
     // Internal State
     int was_clicked;
@@ -32,12 +32,12 @@ typedef struct {
     const char *textActive;
     
     // Colors
-    unsigned char borderColor, fillColor;
-    unsigned char hoverBorderColor, hoverFillColor;
-    unsigned char activeBorderColor, activeFillColor;
-    unsigned char pressFillColor, pressBorderColor;
-    unsigned char textColor, textHoverColor, textPressColor;
-    unsigned char textActiveColor;
+    unsigned int borderColor, fillColor;
+    unsigned int hoverBorderColor, hoverFillColor;
+    unsigned int activeBorderColor, activeFillColor;
+    unsigned int pressFillColor, pressBorderColor;
+    unsigned int textColor, textHoverColor, textPressColor;
+    unsigned int textActiveColor;
     
     // Internal State
     int was_clicked;
@@ -53,16 +53,16 @@ int x, y, w, h;
 
 // Icon stuff
 int iconW, iconH;       
-unsigned char *icon;
-unsigned char *iconHover;
-unsigned char *iconPress;
-unsigned char *iconActive;
+unsigned int *icon;
+unsigned int *iconHover;
+unsigned int *iconPress;
+unsigned int *iconActive;
 
 // Colors
-unsigned char borderColor, fillColor;
-unsigned char hoverBorderColor, hoverFillColor;
-unsigned char activeBorderColor, activeFillColor;
-unsigned char pressFillColor, pressBorderColor;
+unsigned int borderColor, fillColor;
+unsigned int hoverBorderColor, hoverFillColor;
+unsigned int activeBorderColor, activeFillColor;
+unsigned int pressFillColor, pressBorderColor;
 
 // Internal State
 int was_clicked;
@@ -70,7 +70,7 @@ int was_left_down; // Used for edge detection
 _Bool isActive;
 } ToggleIconButton;
 
-ToggleIconButton toggle_icon_button_new(int x, int y, int w, int h, unsigned char *icon, unsigned char *iconActive, int iconW, int iconH);
+ToggleIconButton toggle_icon_button_new(int x, int y, int w, int h, unsigned int *icon, unsigned int *iconActive, int iconW, int iconH);
 void draw_toggle_icon_button(ToggleIconButton *tglicnbtn);
 
 // IconButton struct
@@ -79,15 +79,15 @@ typedef struct {
 
     // Icon stuff
     int iconW, iconH;       
-    unsigned char *icon;
-    unsigned char *iconHover;
-    unsigned char *iconPress;
+    unsigned int *icon;
+    unsigned int *iconHover;
+    unsigned int *iconPress;
 
     
     // Colors
-    unsigned char borderColor, fillColor;
-    unsigned char hoverBorderColor, hoverFillColor;
-    unsigned char pressBorderColor, pressFillColor;
+    unsigned int borderColor, fillColor;
+    unsigned int hoverBorderColor, hoverFillColor;
+    unsigned int pressBorderColor, pressFillColor;
 
     
     // Internal State
@@ -95,7 +95,7 @@ typedef struct {
     int was_left_down; // Used for edge detection
 } IconButton;
 
-IconButton icon_button_new(int x, int y, int w, int h, unsigned char *icon, int iconW, int iconH);
+IconButton icon_button_new(int x, int y, int w, int h, unsigned int *icon, int iconW, int iconH);
 void draw_icon_button(IconButton *icnbtn);
 
 // TextBox struct
@@ -106,9 +106,9 @@ typedef struct {
     int is_focused;
     
     // Colors
-    unsigned char borderColor, fillColor;
-    unsigned char focusBorderColor, focusFillColor;
-    unsigned char textColor;
+    unsigned int borderColor, fillColor;
+    unsigned int focusBorderColor, focusFillColor;
+    unsigned int textColor;
 } TextBox;
 
 TextBox textbox_new(int x, int y, int w, int h, const char *initial_text);
@@ -121,7 +121,7 @@ typedef struct {
     const char *text;
 
     // Colors
-    unsigned char textColor;
+    unsigned int textColor;
 } Label;
 
 Label label_new(int x, int y, const char *text);

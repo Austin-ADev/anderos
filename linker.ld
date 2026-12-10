@@ -1,13 +1,14 @@
-ENTRY(entry32)
+ENTRY(_start)
 
 PHDRS {
-  text PT_LOAD FLAGS(5);  /* R+X */
-  data PT_LOAD FLAGS(6);  /* R+W */
+  text PT_LOAD FLAGS(5);
+  data PT_LOAD FLAGS(6);
 }
 
 SECTIONS {
-    . = 0x10000;
+    . = 0x100000;
 
+    .multiboot_header : { KEEP(*(.multiboot_header)) } : text
     .text : { *(.text) } : text
     .rodata : { *(.rodata) } : text
 

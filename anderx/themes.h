@@ -6,22 +6,22 @@
 typedef struct {
     
     // UI elements
-    unsigned char borderColor, fillColor;
-    unsigned char hoverBorderColor, hoverFillColor;
-    unsigned char pressBorderColor, pressFillColor;
-    unsigned char activeBorderColor, activeFillColor;
-    unsigned char focusBorderColor, focusFillColor;
+    unsigned int borderColor, fillColor;
+    unsigned int hoverBorderColor, hoverFillColor;
+    unsigned int pressBorderColor, pressFillColor;
+    unsigned int activeBorderColor, activeFillColor;
+    unsigned int focusBorderColor, focusFillColor;
 
     // Text
-    unsigned char textColor, textHoverColor, textPressColor;
-    unsigned char textActiveColor;
+    unsigned int textColor, textHoverColor, textPressColor;
+    unsigned int textActiveColor;
 } Theme;
 
 extern const Theme theme_dark;
 extern const Theme theme_light;
 extern const Theme *active_theme;
 
-static inline unsigned char pick(unsigned char override_val, unsigned char theme_val) {
+static inline unsigned int pick(unsigned int override_val, unsigned int theme_val) {
     return override_val == UI_UNSET ? theme_val : override_val;
 }
 

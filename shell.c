@@ -213,7 +213,7 @@ void shell_main() {
             }
             
             clear_screen();
-            exit_gui();
+            // exit_gui();
             clear_screen();
 
         }else if (buffer[0] != '\0') { 

@@ -1,33 +1,47 @@
 #!/bin/bash
-
+set -e
 OUT="bin"
 mkdir -p "$OUT"
 
-echo "Assembling bootloader..."
-nasm -f bin boot.asm -o bin/boot.bin
+echo "Assembling multiboot header..."
+nasm -f elf32 boot/multiboot_header.asm -o $OUT/multiboot_header.o
 
 echo "Assembling 32-bit entry point..."
-nasm -f elf32 entry.asm -o bin/entry.o
+nasm -f elf32 boot/entry.asm -o $OUT/entry.o
 
 echo "Compiling C kernel..."
-gcc -m32 -ffreestanding -fno-pie -c kernel.c -o bin/kernel.o
-gcc -m32 -ffreestanding -fno-pie -c shell.c -o bin/shell.o
-gcc -m32 -ffreestanding -fno-pie -c utils.c  -o bin/utils.o
-gcc -m32 -ffreestanding -fno-pie -c mouse.c  -o bin/mouse.o
-gcc -m32 -ffreestanding -fno-pie -c icons.c  -o bin/icons.o
-gcc -m32 -ffreestanding -fno-pie -c andgdi/andgdi.c  -o bin/andgdi.o
-gcc -m32 -ffreestanding -fno-pie -c anderx/anderx.c  -o bin/anderx.o
-gcc -m32 -ffreestanding -fno-pie -c anderx/themes.c  -o bin/themes.o
-gcc -m32 -ffreestanding -fno-pie -c anderx/wm.c  -o bin/wm.o
+# Note: We DO NOT list any .h files here!
+gcc -m32 -ffreestanding -fno-pie -c kernel.c -o $OUT/kernel.o
+gcc -m32 -ffreestanding -fno-pie -c utils.c  -o $OUT/utils.o
+gcc -m32 -ffreestanding -fno-pie -c mouse.c  -o $OUT/mouse.o
+gcc -m32 -ffreestanding -fno-pie -c icons.c  -o $OUT/icons.o
+gcc -m32 -ffreestanding -fno-pie -c andgdi/andgdi.c  -o $OUT/andgdi.o
+gcc -m32 -ffreestanding -fno-pie -c anderx/anderx.c  -o $OUT/anderx.o
+gcc -m32 -ffreestanding -fno-pie -c anderx/themes.c  -o $OUT/themes.o
+gcc -m32 -ffreestanding -fno-pie -c anderx/wm.c  -o $OUT/wm.o
 
 echo "Linking..."
-ld -m elf_i386 -T linker.ld -o bin/kernel.elf bin/entry.o bin/kernel.o bin/shell.o bin/utils.o bin/mouse.o bin/andgdi.o bin/anderx.o bin/themes.o bin/wm.o bin/icons.o
+ld -m elf_i386 -T linker.ld -o $OUT/kernel.elf \
+   $OUT/multiboot_header.o $OUT/entry.o $OUT/kernel.o \
+   $OUT/utils.o $OUT/mouse.o $OUT/andgdi.o \
+   $OUT/anderx.o $OUT/themes.o $OUT/wm.o $OUT/icons.o
 
-echo "Extracting raw binary..."
-objcopy -O binary bin/kernel.elf bin/kernel.bin
+echo "Building ISO..."
+rm -rf /tmp/anderos-iso
+mkdir -p /tmp/anderos-iso/boot/grub
+cp $OUT/kernel.elf /tmp/anderos-iso/boot/
 
-echo "Building disk image..."
-cat bin/boot.bin bin/kernel.bin > bin/anderOS32.img
-truncate -s 1440K bin/anderOS32.img
+cat > /tmp/anderos-iso/boot/grub/grub.cfg << 'EOF'
+insmod all_video
+set gfxpayload=1024x768x32
+set default=0
+set timeout=0
+menuentry "anderOS" {
+    multiboot2 /boot/kernel.elf
+    boot
+}
+EOF
 
-echo "Done! Run: qemu-system-x86_64 -drive format=raw,file=bin/anderOS32.img"
+grub-mkrescue -o $OUT/anderOS32.iso /tmp/anderos-iso     
+
+echo "Done! Run: ./run.sh"

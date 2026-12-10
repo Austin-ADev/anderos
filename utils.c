@@ -235,3 +235,20 @@ void uptime() {
     print_int(*ticks); // Now it reads all 32 bits!
     print_string(" ticks\n");
 }
+
+void serial_init() {
+    outb(0x3F8 + 1, 0x00);    // Disable interrupts
+    outb(0x3F8 + 3, 0x80);    // Enable DLAB (set baud rate divisor)
+    outb(0x3F8 + 0, 0x03);    // Set divisor to 3 (38400 baud)
+    outb(0x3F8 + 1, 0x00);    // High byte of divisor
+    outb(0x3F8 + 3, 0x03);    // 8 bits, no parity, one stop bit (clears DLAB!)
+    outb(0x3F8 + 2, 0xC7);    // Enable FIFO, clear them, 14-byte threshold
+    outb(0x3F8 + 4, 0x0B);    // IRQs enabled, RTS/DSR set
+}
+
+void serial_write(const char *str) {
+    while (*str) {
+        while ((inb(0x3F8 + 5) & 0x20) == 0);  // Wait for TX ready
+        outb(0x3F8, *str++);
+    }
+}

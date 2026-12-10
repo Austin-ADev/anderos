@@ -1,8 +1,8 @@
 #!/bin/bash
-
-cd bin/
+cd "$(dirname "$0")"
 
 qemu-system-x86_64 \
-  -audiodev pa,id=speaker \
-  -machine pcspk-audiodev=speaker \
-  -drive format=raw,file=anderOS32.img
+    -cdrom bin/anderOS32.iso \
+    -m 256 \
+    -net none \
+    -serial stdio
