@@ -39,6 +39,6 @@ I was also using VGA 13h (320px by 200px max, and a 256 color palette), as it is
 Along with that, in the future I will also switch to 64 bit `long mode`, which allows more RAM (memory) than 32 bit's 4GB. 
 
 ## Imidiate Checklist
-[x] Switch from `VGA 13h` mode
-[ ] Make a **basic** DE (Desktop Enviroment) that can run my windows.
-[ ] Get the Window Manager done.
+- [x] Switch from `VGA 13h` mode
+- [ ] Make a **basic** DE (Desktop Enviroment) that can run my windows.
+- [ ] Get the Window Manager done.
