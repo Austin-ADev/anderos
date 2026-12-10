@@ -3,40 +3,8 @@
 int cursor_x = 0;  
 int cursor_y = 0;
 
-unsigned char inb(unsigned short port) {
-    unsigned char result;
-    __asm__ volatile ("inb %1, %0" : "=a"(result) : "dN"(port));
-    return result;
-}
-
-void outb(unsigned short port, unsigned char data) {
-    __asm__ volatile ("outb %0, %1" : : "a"(data), "dN"(port));
-}
-
-unsigned char input(unsigned short port) {
-    unsigned char ret;
-    __asm__ volatile ("inb %1, %0" : "=a"(ret) : "dN"(port));
-    return ret;
-}
-
-void delay_1s() {
-    volatile unsigned int i;
-    // Tune this constant to your CPU/QEMU speed.
-    // Start with a value like 100000000 and adjust.
-    for (i = 0; i < 100000000; i++) {}
-}
-
-void beep_1000hz() {
-    outb(0x43, 0xB6);
-    outb(0x42, 1193 & 0xFF);
-    outb(0x42, (1193 >> 8) & 0xFF);
-    outb(0x61, inb(0x61) | 3);   // start
-    delay_1s();
-    outb(0x61, inb(0x61) & 0xFC); // stop
-}   
-
 char keyboard_map[128] = {
-    [0x1B] = '\e',  // Enter
+    [0x1B] = '\e',  // Escape
     [0x0E] = '\b', // Backspace
     [0x1C] = '\n', // Enter
     [0x39] = ' ',  // Space
@@ -68,6 +36,70 @@ char keyboard_map[128] = {
     [0x2C] = 'z'
 };
 
+#define KBD_BUF_SIZE 64
+static char kbd_buffer[KBD_BUF_SIZE];
+static int kbd_head = 0;
+static int kbd_tail = 0;
+
+// Call this once per frame to drain the hardware buffer
+void keyboard_poll() {
+    unsigned char status = inb(0x64);
+    while (status & 1) {
+        // Is it keyboard inputs?
+        if (!(status & 0x20)) {
+            unsigned char scancode = inb(0x60);
+            if (scancode < 128) {
+                int next = (kbd_head + 1) % KBD_BUF_SIZE;
+                if (next != kbd_tail) {
+                    kbd_buffer[kbd_head] = keyboard_map[scancode];
+                    kbd_head = next;
+                }
+            }
+        } else {
+            // If its mouse data, break!
+            break;
+        }
+        status = inb(0x64);
+    }
+}
+
+// Widgets call this to get a key (non-blocking)
+char poll_key() {
+    if (kbd_head == kbd_tail) return 0; // Buffer empty
+    char c = kbd_buffer[kbd_tail];
+    kbd_tail = (kbd_tail + 1) % KBD_BUF_SIZE;
+    return c;
+}
+
+unsigned char inb(unsigned short port) {
+    unsigned char result;
+    __asm__ volatile ("inb %1, %0" : "=a"(result) : "dN"(port));
+    return result;
+}
+
+void outb(unsigned short port, unsigned char data) {
+    __asm__ volatile ("outb %0, %1" : : "a"(data), "dN"(port));
+}
+
+unsigned char input(unsigned short port) {
+    unsigned char ret;
+    __asm__ volatile ("inb %1, %0" : "=a"(ret) : "dN"(port));
+    return ret;
+}
+
+void delay_1s() {
+    volatile unsigned int i;
+    for (i = 0; i < 100000000; i++) {}
+}
+
+void beep_1000hz() {
+    outb(0x43, 0xB6);
+    outb(0x42, 1193 & 0xFF);
+    outb(0x42, (1193 >> 8) & 0xFF);
+    outb(0x61, inb(0x61) | 3);   // start
+    delay_1s();
+    outb(0x61, inb(0x61) & 0xFC); // stop
+}
 
 // Utils
 
@@ -149,20 +181,6 @@ void print_char(char c) {
     if (cursor_y >= 25) {
         scroll_screen();
     }
-}
-
-char poll_key() {
-    unsigned char status = inb(0x64);
-    
-    // If data is available AND it's from the keyboard
-    if ((status & 1) && !(status & 0x20)) {
-        unsigned char scancode = inb(0x60);
-        
-        if (scancode < 128) { // Only key presses, not releases
-            return keyboard_map[scancode];
-        }
-    }
-    return 0; // No key pressed
 }
 
 void *strcpy(char *dst, const char *src) {

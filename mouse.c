@@ -166,26 +166,17 @@ void get_mouse_texture(int x, int y) {
         }
     }
 }   
-
+ 
 void render_mouse() {
+    // Get mouse coords
     track_mouse();
 
-    if (cursor_drawn) {
-        for (int row = 0; row < 8; row++)
-            for (int col = 0; col < 8; col++)
-                draw_pixel(old_mouse_x + col, old_mouse_y + row, save_buffer[row][col]);
-    }
-
-    for (int row = 0; row < 8; row++)
-        for (int col = 0; col < 8; col++)
-            save_buffer[row][col] = get_pixel(mouse_x + col, mouse_y + row);
-
+    // Move mouse texture
     get_mouse_texture(mouse_x, mouse_y);
-
+    
     old_mouse_x = mouse_x;
     old_mouse_y = mouse_y;
-    cursor_drawn = 1;
-}   
+}
 
 void track_mouse() {
     mouse_handler();

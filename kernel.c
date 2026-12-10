@@ -2,6 +2,7 @@
 #include "andgdi/andgdi.h"
 #include "mouse.h"
 #include "utils.h"
+#include "desktop/desktop.h"
 
 void serial_write_hex(const char *label, unsigned int val) {
     serial_write(label);
@@ -56,8 +57,9 @@ void kernel_main(unsigned int magic, unsigned int mbi) {
                 .height = fb_tag->height,
                 .pitch  = fb_tag->pitch
             };
-            init_gui(fb);
-            serial_write("init_gui done\r\n");
+            init_desktop(fb);
+
+            // serial_write("init_gui done\r\n");
             break;
         }
 
@@ -70,11 +72,6 @@ void kernel_main(unsigned int magic, unsigned int mbi) {
         // Advance to next tag (size is 8-byte aligned)
         tag_ptr = (unsigned int *)((char *)tag_ptr + ((size + 7) & ~7));
     }
-
-    serial_write("drawing...\r\n");
-    draw_string("anderOS booted!", 10, 10, 0x00FFFFFF);
-    draw_rectangle(50, 50, 200, 200, true, 0x0000FFFF, 0x000000FF);
-    serial_write("draw done, hanging\r\n");
 
     for (;;) { __asm__ volatile("hlt"); }
 }

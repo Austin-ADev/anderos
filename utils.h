@@ -18,6 +18,7 @@ void move_cursor();
 int strcmp(char *s1, char *s2);
 void scroll_screen();
 void print_char(char c);
+void keyboard_poll();
 char poll_key();
 void *memset(void *dst, int c, unsigned int len);
 void *strcpy(char *dst, const char *src);

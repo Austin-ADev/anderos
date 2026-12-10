@@ -2,11 +2,38 @@
 #include "font.h"
 
 
+#define MAX_WIDTH 1920
+#define MAX_HEIGHT 1080
+
 static Framebuffer fb;
+static Framebuffer back_fb;
+static unsigned int back_buffer[MAX_WIDTH * MAX_HEIGHT]; 
 
 void init_gui(Framebuffer f) {
+    // Assign screen specs to var
     fb = f;
+    
+    // Read the var, and calculate stuff
+    back_fb.pixels = back_buffer;
+    back_fb.width = f.width;
+    back_fb.height = f.height;
+    back_fb.pitch = f.width * 4;
+    
     clear_graphics();
+}
+
+void swap_buffers() {
+    unsigned int screen_pitch = fb.pitch / 4; // Pitch in 32-bit pixels
+    
+    for (unsigned int y = 0; y < fb.height; y++) {
+        for (unsigned int x = 0; x < fb.width; x++) {
+            // Read from our tightly packed back buffer
+            unsigned int color = back_buffer[y * fb.width + x];
+            
+            // Write to the screen (which might have padding at the end of the row)
+            fb.pixels[y * screen_pitch + x] = color;
+        }
+    }
 }
 
 void exit_gui() { }   
@@ -15,18 +42,18 @@ void exit_gui() { }
 
 // The function name TELLS you 
 void draw_pixel(int x, int y, unsigned int color) {
-    if (x >= 0 && x < (int)fb.width && y >= 0 && y < (int)fb.height)
-        fb.pixels[y * (fb.pitch / 4) + x] = color;
+    if (x >= 0 && x < (int)back_fb.width && y >= 0 && y < (int)back_fb.height)
+    back_fb.pixels[y * (back_fb.pitch / 4) + x] = color;
 }
 
 unsigned int get_pixel(int x, int y) {
-    if (x >= 0 && x < (int)fb.width && y >= 0 && y < (int)fb.height)
-        return fb.pixels[y * (fb.pitch / 4) + x];
+    if (x >= 0 && x < (int)back_fb.width && y >= 0 && y < (int)back_fb.height)
+        return back_fb.pixels[y * (back_fb.pitch / 4) + x];
     return 0;
 }
 
-unsigned int fb_width(void) { return fb.width; }
-unsigned int fb_height(void) { return fb.height; }   
+unsigned int fb_width(void) { return back_fb.width; }
+unsigned int fb_height(void) { return back_fb.height; }   
 
 // Print out character
 void draw_char(char c, int x, int y, unsigned int color) {
@@ -34,7 +61,7 @@ void draw_char(char c, int x, int y, unsigned int color) {
         unsigned char row_data = font8x8_basic[(int)c][row];
         for (int col = 0; col < 8; col++) {
             if ((row_data >> (7 - col)) & 1) {
-                fb.pixels[((y + row) * (fb.pitch / 4)) + (x + col)] = color;
+                back_fb.pixels[((y + row) * (back_fb.pitch / 4)) + (x + col)] = color;
             }
         }
     }
@@ -61,21 +88,21 @@ void draw_blinker(int x, int y, unsigned int color) {
 
 
 void clear_graphics() {
-    unsigned int cols = fb.pitch / 4;
-    for (unsigned int y = 0; y < fb.height; y++)
+    unsigned int cols = back_fb.pitch / 4;
+    for (unsigned int y = 0; y < back_fb.height; y++)
         for (unsigned int x = 0; x < cols; x++)
-            fb.pixels[y * cols + x] = 0;
+            back_fb.pixels[y * cols + x] = 0;
 }   
 
 void draw_rectangle(int x, int y, int w, int h, _Bool isFilled, unsigned int borderColor, unsigned int fillColor) {
     for (int current_y = y; current_y < y + h; current_y++) {
         for (int current_x = x; current_x < x + w; current_x++) {
-            if (current_x >= 0 && current_x < (int)fb.width && current_y >= 0 && current_y < (int)fb.height) {
+            if (current_x >= 0 && current_x < (int)back_fb.width && current_y >= 0 && current_y < (int)back_fb.height) {
                 int is_border = (current_y == y || current_y == y + h - 1 || current_x == x || current_x == x + w - 1);
                 if (is_border) {
-                    fb.pixels[(current_y * (fb.pitch / 4)) + current_x] = borderColor;
+                    back_fb.pixels[(current_y * (back_fb.pitch / 4)) + current_x] = borderColor;
                 } else if (isFilled) {
-                    fb.pixels[(current_y * (fb.pitch / 4)) + current_x] = fillColor;
+                    back_fb.pixels[(current_y * (back_fb.pitch / 4)) + current_x] = fillColor;
                 }
             }
         }
@@ -86,11 +113,11 @@ void draw_circle(int x, int y, int r, _Bool isFilled, unsigned int borderColor, 
     for (int current_y = y - r; current_y <= y + r; current_y++) {
         for (int current_x = x - r; current_x <= x + r; current_x++) {
             int dist_sq = (current_x - x) * (current_x - x) + (current_y - y) * (current_y - y);
-            if (current_x >= 0 && current_x < (int)fb.width && current_y >= 0 && current_y < (int)fb.height) {
+            if (current_x >= 0 && current_x < (int)back_fb.width && current_y >= 0 && current_y < (int)back_fb.height) {
                 if (dist_sq <= r * r && dist_sq >= (r - 1) * (r - 1)) {
-                    fb.pixels[(current_y * (fb.pitch / 4)) + current_x] = borderColor;
+                    back_fb.pixels[(current_y * (back_fb.pitch / 4)) + current_x] = borderColor;
                 } else if (isFilled && dist_sq <= (r - 1) * (r - 1)) {
-                    fb.pixels[(current_y * (fb.pitch / 4)) + current_x] = fillColor;
+                    back_fb.pixels[(current_y * (back_fb.pitch / 4)) + current_x] = fillColor;
                 }
             }
         }

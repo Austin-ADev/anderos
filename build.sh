@@ -16,15 +16,18 @@ gcc -m32 -ffreestanding -fno-pie -c utils.c  -o $OUT/utils.o
 gcc -m32 -ffreestanding -fno-pie -c mouse.c  -o $OUT/mouse.o
 gcc -m32 -ffreestanding -fno-pie -c icons.c  -o $OUT/icons.o
 gcc -m32 -ffreestanding -fno-pie -c andgdi/andgdi.c  -o $OUT/andgdi.o
+gcc -m32 -ffreestanding -fno-pie -c andgdi/font.c  -o $OUT/font.o
 gcc -m32 -ffreestanding -fno-pie -c anderx/anderx.c  -o $OUT/anderx.o
 gcc -m32 -ffreestanding -fno-pie -c anderx/themes.c  -o $OUT/themes.o
 gcc -m32 -ffreestanding -fno-pie -c anderx/wm.c  -o $OUT/wm.o
+gcc -m32 -ffreestanding -fno-pie -c desktop/desktop.c -o $OUT/desktop.o
 
 echo "Linking..."
 ld -m elf_i386 -T linker.ld -o $OUT/kernel.elf \
    $OUT/multiboot_header.o $OUT/entry.o $OUT/kernel.o \
    $OUT/utils.o $OUT/mouse.o $OUT/andgdi.o \
-   $OUT/anderx.o $OUT/themes.o $OUT/wm.o $OUT/icons.o
+   $OUT/anderx.o $OUT/themes.o $OUT/wm.o $OUT/icons.o \
+   $OUT/desktop.o $OUT/font.o
 
 echo "Building ISO..."
 rm -rf /tmp/anderos-iso

@@ -39,6 +39,7 @@ enum {
 
 void init_gui(Framebuffer fb);
 void clear_graphics();
+void swap_buffers();
 
 void draw_pixel(int x, int y, unsigned int color);   
 void draw_char(char c, int x, int y, unsigned int color);
