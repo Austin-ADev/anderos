@@ -1,10 +1,11 @@
 #ifndef THEMES_H
 #define THEMES_H
 
-#define UI_UNSET 0xFF
+#define UI_UNSET 0xFFFFFFFF
 
 typedef struct {
-    
+    unsigned int bg_color;
+
     // UI elements
     unsigned int borderColor, fillColor;
     unsigned int hoverBorderColor, hoverFillColor;
@@ -15,10 +16,16 @@ typedef struct {
     // Text
     unsigned int textColor, textHoverColor, textPressColor;
     unsigned int textActiveColor;
+
+    // Desktop
+    int taskbar_thickness;
+    unsigned int taskbar_color, taskbar_border;
+    unsigned int menu_color, menu_border;
+    unsigned int desktop_text_color;
 } Theme;
 
-extern const Theme theme_dark;
-extern const Theme theme_light;
+extern const Theme dark_theme;
+extern const Theme light_theme;
 extern const Theme *active_theme;
 
 static inline unsigned int pick(unsigned int override_val, unsigned int theme_val) {

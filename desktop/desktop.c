@@ -1,6 +1,7 @@
 #include "desktop.h"
 #include "../andgdi/andgdi.h"
 #include "../anderx/anderx.h"
+#include "../anderx/themes.h"
 #include "../anderx/wm.h"
 #include "../icons.h"
 #include "../mouse.h"
@@ -12,87 +13,134 @@ void init_desktop(Framebuffer fb) {
     draw_desktop();
 }
 
+// void draw_desktop() {
+
+//     const Theme *t = active_theme; 
+//     int current_taskbar_thickness = t->taskbar_thickness;
+
+//     // Define ui elements, then call them
+    
+//     ToggleButton theme_toggle_button = toggle_button_new(20, 80, 150, 100, "Dark Theme", "Light Theme");
+
+
+//     esc_pressed = 0;
+
+//     // Continue main loop forever
+//     for (;;) {
+//         ui_hovered = 0; 
+//         keyboard_poll();
+//         clear_graphics();
+
+
+//         draw_rectangle(0, fb_height() - current_taskbar_thickness, fb_width(), current_taskbar_thickness, true, COL_LIGHT_GRAY, COL_LIGHT_BLUE);
+        
+//         draw_rectangle(10, 30, 300, 150, true, COL_GRAY, COL_DARK_GRAY);
+//         draw_string("Welcome, to AnderOS.!", 10, 10, COL_WHITE);
+
+//         draw_toggle_button(&theme_toggle_button);
+
+
+//         if (theme_toggle_button.isActive) {
+//             active_theme = &light_theme;
+//         }
+
+//         render_mouse();
+
+//         swap_buffers();
+//     }
+// }
+
+
 void draw_desktop() {
+    int theme_index = 0;
+    active_theme = &dark_theme;
 
+    // Create UI elements ONCE outside the loop
+    Button start_button = button_new(5, 0, 60, 20, "Start");
+    
+    Button menu_app1 = button_new(0, 0, 100, 25, "Terminal");
+    Button menu_app2 = button_new(0, 0, 100, 25, "Settings");
+    Button menu_app3 = button_new(0, 0, 100, 25, "Toggle Theme");
 
-    // Create the UI elements ONCE before the loop
-    Button button1 = {
-        .x = 50, .y = 50, .w = 100, .h = 30,
-        .text = "Play",
-        .borderColor = COL_WHITE, .fillColor = COL_BLUE,
-        .hoverBorderColor = COL_WHITE, .hoverFillColor = COL_RED,
-        .pressBorderColor = COL_RED, .pressFillColor = COL_WHITE,
-        .was_clicked = 0, .was_left_down = 0
-    };
+    IconButton old_icon = icon_button_new(10, 10, 20, 20, (unsigned int*)clock_icon, (unsigned int*)info_icon, (unsigned int*)restore_icon, 8, 8);
+    old_icon.format = ICON_THEME;
+    
+    IconButton new_icon = icon_button_new(50, 10, 22, 30, (void*)aviation_f117_cursor, NULL, NULL, 18, 26);
+    new_icon.format = ICON_COLOR; 
 
-    ToggleButton togglebuttontest = {
-        .x = 170, .y = 50, .w = 100, .h = 30,
-        .text = "OFF",
-        .textActive = "ON",
-        .borderColor = COL_WHITE, .fillColor = COL_GRAY,
-        .hoverBorderColor = COL_WHITE, .hoverFillColor = COL_LIGHT_GRAY,
-        .pressBorderColor = COL_BLACK, .pressFillColor = COL_DARK_GRAY,
-        .activeBorderColor = COL_BLACK, .activeFillColor = COL_GREEN,
-        .textColor = COL_BLACK, .textHoverColor = COL_BLACK, .textPressColor = COL_BLACK,
-        .textActiveColor = COL_BLACK,
-        .was_clicked = 0, .was_left_down = 0,
-        .isActive = false,
-    };
-
-    TextBox name_box = {
-        .x = 50, .y = 120, .w = 200, .h = 20,
-        .text = "you can type here!",
-        .text_len = 0,
-        .is_focused = 0,
-        .borderColor = COL_WHITE, .fillColor = COL_BLACK,
-        .focusBorderColor = COL_GREEN, .focusFillColor = COL_BLACK, 
-        .textColor = COL_WHITE
-    };
-
-    Label label_test = {
-        .x = 50, .y = 85,
-        .text = "This is a Label Test",
-        .textColor = COL_GREEN,
-    };
-
-    IconButton icon_button_test = {
-        .x = 85, .y = 150,
-        .w = 12, .h = 30,
-        .iconW = 8, .iconH = 8,
-        .icon = (unsigned int *)info_icon, 
-        .iconHover = (unsigned int *)restore_icon,
-        .iconPress = (unsigned int *)maximize_icon,
-        .borderColor = COL_WHITE, .hoverBorderColor = COL_WHITE, .pressBorderColor = COL_WHITE, 
-        .fillColor = COL_PURPLE, .hoverFillColor = COL_BROWN, .pressFillColor = COL_BLUE,
-        .was_clicked = 0, .was_left_down = 0
-    };
-
+    int start_menu_open = 0;
     esc_pressed = 0;
 
-    // THE MAIN LOOP
     for (;;) {
         ui_hovered = 0; 
         keyboard_poll();
-        clear_graphics();
-        
-        draw_rectangle(10, 30, 300, 150, true, COL_GRAY, COL_DARK_GRAY);
-        draw_string("Welcome, to AnderOS.!", 10, 10, COL_WHITE);
+        track_mouse();
+        // clear_graphics();
 
-        draw_button(&button1);
-        draw_toggle_button(&togglebuttontest);
-        draw_textbox(&name_box);
-        draw_label(&label_test);
-        draw_icon_button(&icon_button_test);
+        const Theme *t = active_theme;
+        int tb_height = t->taskbar_thickness;
+        int screen_h = fb_height();
+        int screen_w = fb_width();
 
-        if (button1.was_clicked) {
-            button1.text = "Click!"; 
-        }
+        // BG
+        draw_rectangle(0, 0, screen_w, screen_h, true, t->bg_color, t->bg_color);
+        draw_string("AnderOS Desktop", 10, 10, t->desktop_text_color);
+
+        // Taskbar
+        draw_rectangle(0, screen_h - tb_height, screen_w, tb_height, true, t->taskbar_border, t->taskbar_color);
         
-        if (togglebuttontest.was_clicked) {
+        // Start button code
+        start_button.y = screen_h - tb_height + 2;
+        start_button.h = tb_height - 4;
+        draw_button(&start_button);
+
+        if (start_button.was_clicked) {
+            start_menu_open = !start_menu_open;
         }
+
+        
+        if (start_menu_open) {
+            int menu_x = 5;
+            int menu_y = screen_h - tb_height - 85; 
+            int menu_w = 100;
+            int menu_h = 85;
+
+            draw_rectangle(menu_x, menu_y, menu_w, menu_h, true, t->menu_border, t->menu_color); 
+
+            menu_app1.x = menu_x + 2; menu_app1.y = menu_y + 2;
+            menu_app2.x = menu_x + 2; menu_app2.y = menu_y + 30;
+            menu_app3.x = menu_x + 2; menu_app3.y = menu_y + 58;
+
+            draw_button(&menu_app1);
+            draw_button(&menu_app2);
+            draw_button(&menu_app3);
+
+            // Handle Menu Clicks
+            if (menu_app3.was_clicked) {
+                theme_index = !theme_index;
+                active_theme = (theme_index == 0) ? &dark_theme : &light_theme;
+                start_menu_open = 0; 
+            }
+            if (menu_app1.was_clicked || menu_app2.was_clicked) {
+                start_menu_open = 0; 
+            }
+
+            // Click-Away Logic
+            if (mouse_left && !point_in_rect(mouse_x, mouse_y, menu_x, menu_y, menu_w, menu_h) 
+                && !point_in_rect(mouse_x, mouse_y, start_button.x, start_button.y, start_button.w, start_button.h)) {
+                static int last_mouse = 0;
+                if (!last_mouse) { 
+                    start_menu_open = 0;
+                }
+                last_mouse = mouse_left;
+            }
+        }
+        // End of start button code
+
+        draw_icon_button(&old_icon);
+        draw_icon_button(&new_icon);
 
         render_mouse();
-
         swap_buffers();
     }
 }

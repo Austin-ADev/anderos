@@ -6,6 +6,9 @@
 #define false 0
 #endif 
 
+#define ICON_COLOR 0 // This type gets reversed for light and dark theme
+#define ICON_THEME 1 // Allows true color without any gimmicks
+
 // Button struct
 typedef struct {
     int x, y, w, h;
@@ -53,10 +56,11 @@ int x, y, w, h;
 
 // Icon stuff
 int iconW, iconH;       
-unsigned int *icon;
-unsigned int *iconHover;
-unsigned int *iconPress;
-unsigned int *iconActive;
+void *icon;
+void *iconHover;
+void *iconPress;
+void *iconActive;
+int format;
 
 // Colors
 unsigned int borderColor, fillColor;
@@ -79,9 +83,10 @@ typedef struct {
 
     // Icon stuff
     int iconW, iconH;       
-    unsigned int *icon;
-    unsigned int *iconHover;
-    unsigned int *iconPress;
+    void *icon;
+    void *iconHover;
+    void *iconPress;
+    int format;
 
     
     // Colors
@@ -95,7 +100,7 @@ typedef struct {
     int was_left_down; // Used for edge detection
 } IconButton;
 
-IconButton icon_button_new(int x, int y, int w, int h, unsigned int *icon, int iconW, int iconH);
+IconButton icon_button_new(int x, int y, int w, int h, unsigned int *icon, unsigned int *iconHover, unsigned int *iconPress, int iconW, int iconH);
 void draw_icon_button(IconButton *icnbtn);
 
 // TextBox struct

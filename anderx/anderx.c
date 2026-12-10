@@ -167,24 +167,49 @@ void draw_toggle_icon_button(ToggleIconButton *tglicnbtn) {
     int start_x = tglicnbtn->x + (tglicnbtn->w - tglicnbtn->iconW) / 2;
     int start_y = tglicnbtn->y + (tglicnbtn->h - tglicnbtn->iconH) / 2;
 
-    for (int row = 0; row < tglicnbtn->iconH; row++) {
-        for (int col = 0; col < tglicnbtn->iconW; col++) {
-            unsigned int color = current_icon[row * tglicnbtn->iconW + col];
-
-            if (active_theme == &theme_dark) {
-                if (color == 0) {
-                    // Change black pixels to white
-                    color = 15;
-                } else if (color == 15) {
-                    // Change white pixels to black
-                    color = 0;
+    // Check if it is a color or themed icon
+    if (tglicnbtn->format == ICON_COLOR) {
+        unsigned int *color_icon = (unsigned int *)current_icon;
+        
+        for (int row = 0; row < tglicnbtn->iconH; row++) {
+            for (int col = 0; col < tglicnbtn->iconW; col++) {
+                unsigned int color = color_icon[row * tglicnbtn->iconW + col];
+                
+                // 0xFFFF00FF is a transparent pixel
+                if (color != 0xFFFF00FF) { 
+                    int sx = start_x + col;
+                    int sy = start_y + row;
+                    if (sx >= 0 && sx < (int)fb_width() && sy >= 0 && sy < (int)fb_height()) {
+                        draw_pixel(sx, sy, color);
+                    }
                 }
             }
-            if (color != 2) {
-                int sx = start_x + col;
-                int sy = start_y + row;
-                if (sx >= 0 && sx < 320 && sy >= 0 && sy < 200)
-                draw_pixel(sx, sy, color);
+        }
+    } else {
+        // Type that gets switched
+        unsigned char *theme_icon = (unsigned char *)current_icon;
+        
+        for (int row = 0; row < tglicnbtn->iconH; row++) {
+            for (int col = 0; col < tglicnbtn->iconW; col++) {
+                unsigned char idx = theme_icon[row * tglicnbtn->iconW + col];
+                
+                // 0 is transparent
+                if (idx != 0) { 
+                    // 1 is black, 2 is white
+                    unsigned int color = (idx == 1) ? COL_BLACK : COL_WHITE;
+                    
+                    // Invert for dark theme
+                    if (active_theme == &dark_theme) {
+                        if (color == COL_BLACK) color = COL_WHITE;
+                        else if (color == COL_WHITE) color = COL_BLACK;
+                    }
+                    
+                    int sx = start_x + col;
+                    int sy = start_y + row;
+                    if (sx >= 0 && sx < (int)fb_width() && sy >= 0 && sy < (int)fb_height()) {
+                        draw_pixel(sx, sy, color);
+                    }
+                }
             }
         }
     }
@@ -250,34 +275,64 @@ void draw_icon_button(IconButton *icnbtn) {
     int start_x = icnbtn->x + (icnbtn->w - icnbtn->iconW) / 2;
     int start_y = icnbtn->y + (icnbtn->h - icnbtn->iconH) / 2;
 
-    for (int row = 0; row < icnbtn->iconH; row++) {
-        for (int col = 0; col < icnbtn->iconW; col++) {
-            unsigned int color = current_icon[row * icnbtn->iconW + col];
-
-            if (active_theme == &theme_dark) {
-                if (color == 0) color = 15;
-                else if (color == 15) color = 0;
+    // Check if it is a color or themed icon
+    if (icnbtn->format == ICON_COLOR) {
+        unsigned int *color_icon = (unsigned int *)current_icon;
+        
+        for (int row = 0; row < icnbtn->iconH; row++) {
+            for (int col = 0; col < icnbtn->iconW; col++) {
+                unsigned int color = color_icon[row * icnbtn->iconW + col];
+                
+                // 0xFFFF00FF is a transparent pixel
+                if (color != 0xFFFF00FF) { 
+                    int sx = start_x + col;
+                    int sy = start_y + row;
+                    if (sx >= 0 && sx < (int)fb_width() && sy >= 0 && sy < (int)fb_height()) {
+                        draw_pixel(sx, sy, color);
+                    }
+                }
             }
-            if (color != 2) {
-                int sx = start_x + col;
-                int sy = start_y + row;
-                if (sx >= 0 && sx < 320 && sy >= 0 && sy < 200)
-                draw_pixel(sx, sy, color);
+        }
+    } else {
+        // Type that gets switched
+        unsigned char *theme_icon = (unsigned char *)current_icon;
+        
+        for (int row = 0; row < icnbtn->iconH; row++) {
+            for (int col = 0; col < icnbtn->iconW; col++) {
+                unsigned char idx = theme_icon[row * icnbtn->iconW + col];
+                
+                // 0 is now transparent!
+                if (idx != 0) { 
+                    // 1 is black, 2 is white
+                    unsigned int color = (idx == 1) ? COL_BLACK : COL_WHITE;
+                    
+                    // Invert for dark theme
+                    if (active_theme == &dark_theme) {
+                        if (color == COL_BLACK) color = COL_WHITE;
+                        else if (color == COL_WHITE) color = COL_BLACK;
+                    }
+                    
+                    int sx = start_x + col;
+                    int sy = start_y + row;
+                    if (sx >= 0 && sx < (int)fb_width() && sy >= 0 && sy < (int)fb_height()) {
+                        draw_pixel(sx, sy, color);
+                    }
+                }
             }
         }
     }
     icnbtn->was_left_down = mouse_left;
 }   
 
-IconButton icon_button_new(int x, int y, int w, int h, unsigned int *icon, int iconW, int iconH) {
+IconButton icon_button_new(int x, int y, int w, int h, unsigned int *icon, unsigned int *iconHover, unsigned int *iconPress, int iconW, int iconH) {
     IconButton icnbtn;
     memset(&icnbtn, 0xFF, sizeof icnbtn);
     icnbtn.x = x; icnbtn.y = y; icnbtn.w = w; icnbtn.h = h;
     icnbtn.icon = icon;
+    icnbtn.iconHover = iconHover;
+    icnbtn.iconPress = iconPress;
     icnbtn.iconW = iconW;
     icnbtn.iconH = iconH;
-    icnbtn.iconHover = NULL;
-    icnbtn.iconPress = NULL;
     icnbtn.was_clicked = 0;
     icnbtn.was_left_down = 0;
     return icnbtn;
