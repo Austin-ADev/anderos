@@ -35,5 +35,10 @@ While most operating systems are distributed with such tools, they are not thems
 I've done a good bit of researching, and I started off with a really basic 16 bit operating system, written in `asm`. It is just a shell, but it helped deepen my understanding of how operating systems work. You can view it in the [/16bit-real-time](/../../tree/16bit-real-time/) branch.
 
 I then swapped to 32 bit `protected mode` which gives more memory management and protectment capibilities to the `CPU`. It also typically adds `privilege rings (0-3)`, which restricts processes from doing things they shouldn't. The "protected" part comes from the CPU being able to prevent one process accessing other memory illegally, which is where the kernel rings (0-3) come in.
+I was also using VGA 13h (320px by 200px max, and a 256 color palette), as it is stupidly easy to use. December 10th (2026) I made the big switch to a more modern approach which will give AnderOS access to more colors, and much higher resolutions. The only downside to this is that I have to use GRUB (GRand Unified Bootloader) unless I want to spend weeks making my own complete bootloader -- not happening anytime soon.
+Along with that, in the future I will also switch to 64 bit `long mode`, which allows more RAM (memory) than 32 bit's 4GB. 
 
-Eventually, I will also switch from VGA 13h (320px by 200px max, and a 256 color palette), to a more modern approach which will give AnderOS access to more colors, and much higher resolutions. Along with that, I will also switch to 64 bit `long mode`, which allows more RAM (memory) than 32 bit's 4GB. 
+## Imidiate Checklist
+[x] Switch from `VGA 13h` mode
+[ ] Make a **basic** DE (Desktop Enviroment) that can run my windows.
+[ ] Get the Window Manager done.
