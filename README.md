@@ -38,7 +38,7 @@ I then swapped to 32 bit `protected mode` which gives more memory management and
 I was also using VGA 13h (320px by 200px max, and a 256 color palette), as it is stupidly easy to use. December 10th (2026) I made the big switch to a more modern approach which will give AnderOS access to more colors, and much higher resolutions. The only downside to this is that I have to use GRUB (GRand Unified Bootloader) unless I want to spend weeks making my own complete bootloader -- not happening anytime soon.
 Along with that, in the future I will also switch to 64 bit `long mode`, which allows more RAM (memory) than 32 bit's 4GB. 
 
-## Imidiate Checklist
+## Immediate Checklist
 - [x] Switch from `VGA 13h` mode
 - [ ] Make a **basic** DE (Desktop Enviroment) that can run my windows.
 - [ ] Get the Window Manager done.
