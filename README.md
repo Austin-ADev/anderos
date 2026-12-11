@@ -40,5 +40,5 @@ Along with that, in the future I will also switch to 64 bit `long mode`, which a
 
 ## Immediate Checklist
 - [x] Switch from `VGA 13h` mode
-- [ ] Make a **basic** DE (Desktop Enviroment) that can run my windows.
+- [x] Make a **basic** DE (Desktop Enviroment) that can run my windows.
 - [ ] Get the Window Manager done.
