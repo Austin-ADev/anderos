@@ -103,9 +103,19 @@ void mouse_handler() {
 
             mouse_x += mouse_byte[1];
             mouse_y -= mouse_byte[2];
-            
-            if (mouse_x > (int)fb_width() - 8) mouse_x = fb_width() - 8;
-            if (mouse_y > (int)fb_height() - 8) mouse_y = fb_height() - 8;
+
+            if (mouse_x < 0) {
+                mouse_x = 0;
+            }
+            if (mouse_y < 0) {
+                mouse_y = 0;
+            }
+            if (mouse_x > (int)fb_width() - 8) {
+                mouse_x = fb_width() - 8;
+            }
+            if (mouse_y > (int)fb_height() - 8) {
+                mouse_y = fb_height() - 8;
+            }
         }
         status = inb(MOUSE_STATUS_PORT);
     }

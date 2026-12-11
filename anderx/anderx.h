@@ -6,8 +6,8 @@
 #define false 0
 #endif 
 
-#define ICON_COLOR 0 // This type gets reversed for light and dark theme
-#define ICON_THEME 1 // Allows true color without any gimmicks
+#define ICON_COLOR 0 // Allows true color without any gimmicks
+#define ICON_THEMED 1 // This type gets reversed for light and dark theme
 
 // Button struct
 typedef struct {

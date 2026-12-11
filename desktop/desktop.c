@@ -1,4 +1,5 @@
 #include "desktop.h"
+#include "apps/apps.h"
 #include "../andgdi/andgdi.h"
 #include "../anderx/anderx.h"
 #include "../anderx/themes.h"
@@ -10,6 +11,14 @@
 void init_desktop(Framebuffer fb) {
     init_gui(fb);
     mouse_init();
+
+    wm_init();
+    
+    // Demo window test
+    wm_create_window(100, 100, 250, 150, "Demo window", demo_window_draw);
+    wm_create_window(200, 500, 250, 150, "Demo window", demo_window_draw);
+
+    // Last
     draw_desktop();
 }
 
@@ -28,14 +37,16 @@ void draw_desktop() {
     Button menu_app2 = button_new(0, 0, 100, 25, "Settings");
     Button menu_app3 = button_new(0, 0, 100, 25, "Toggle Theme");
 
+    // Icon test stuff
     IconButton old_icon = icon_button_new(10, 20, 20, 20, (unsigned int*)clock_icon, (unsigned int*)info_icon, (unsigned int*)restore_icon, 8, 8);
-    old_icon.format = ICON_THEME;
+    old_icon.format = ICON_THEMED;
     
     IconButton new_icon = icon_button_new(50, 20, 22, 30, (void*)aviation_f117_cursor, NULL, NULL, 18, 26);
     new_icon.format = ICON_COLOR; 
 
     IconButton new_icon_big = icon_button_new(100, 20, 40, 56, (void*)aviation_f117_cursor_big, NULL, NULL, 34, 50);
     new_icon.format = ICON_COLOR; 
+
 
     int start_menu_open = 0;
     esc_pressed = 0;
@@ -45,10 +56,12 @@ void draw_desktop() {
         ui_hovered = 0; 
         keyboard_poll();
         track_mouse();
-        // clear_graphics();
 
+        // Theme stuff
         const Theme *t = active_theme;
         int tb_height = t->taskbar_thickness;
+        
+        // Screen specs
         int screen_h = fb_height();
         int screen_w = fb_width();
 
@@ -59,7 +72,7 @@ void draw_desktop() {
         // Taskbar
         draw_rectangle(0, screen_h - tb_height, screen_w, tb_height, true, t->taskbar_border, t->taskbar_color);
         
-        // Start button code
+        // Start button stuff
         start_button.y = screen_h - tb_height + 2;
         start_button.h = tb_height - 4;
         draw_button(&start_button);
@@ -68,7 +81,6 @@ void draw_desktop() {
             start_menu_open = !start_menu_open;
         }
 
-        
         if (start_menu_open) {
             int menu_x = 5;
             int menu_y = screen_h - tb_height - 85; 
@@ -85,7 +97,7 @@ void draw_desktop() {
             draw_button(&menu_app2);
             draw_button(&menu_app3);
 
-            // Handle Menu Clicks
+            // if "app" is clicked
             if (menu_app3.was_clicked) {
                 theme_index = !theme_index;
                 active_theme = (theme_index == 0) ? &dark_theme : &cool_teal;
@@ -110,6 +122,7 @@ void draw_desktop() {
         draw_icon_button(&old_icon);
         draw_icon_button(&new_icon);
         draw_icon_button(&new_icon_big);
+        wm_update_and_draw_all();
 
         render_mouse();
         swap_buffers();

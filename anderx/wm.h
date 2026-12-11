@@ -1,31 +1,30 @@
 #ifndef WM_H
 #define WM_H
 
-// typedef struct {
-//     int x, y, w, h;
+#include "anderx.h"
 
-//     // Window stuff
+typedef struct Window Window; 
+typedef void (*WindowDrawFunc)(Window *win);
 
-//     TitleBar *titlebar;
-//     WindowTheme *theme;
+struct Window {
+    int x, y, w, h;
+    const char *title;
+    
+    // Dragging state
+    int is_dragging;
+    int drag_offset_x;
+    int drag_offset_y;
+    
+    // UI Elements managed by WM
+    IconButton close_btn;
+    Label title_label;
+    
+    // The App's draw function!
+    WindowDrawFunc draw_func; 
+};
 
-// } Window;
-
-// typedef struct {
-//     const char *WindowTitle;
-//     WindowTheme *theme;
-
-
-// } TitleBar;
-
-// typedef struct {
-//     // Colors
-//     unsigned char titlebarTextColor
-//     unsigned char windowBodyColor, windowBorderColor;
-//     unsigned char titlebarColor, titlebarBorderColor;
-
-//     // Button colors
-//     unsigned char close;
-// } WindowTheme;
+void wm_init();
+Window* wm_create_window(int x, int y, int w, int h, const char *title, WindowDrawFunc draw_func);
+void wm_update_and_draw_all();
 
 #endif
