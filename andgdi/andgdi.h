@@ -26,6 +26,7 @@ enum {
     COL_PURPLE      = 0x00FF00FF,
     COL_BROWN       = 0x00804000,
     COL_LIGHT_GRAY  = 0x00C0C0C0,
+    COL_SLIGHTLY_DARKER_THAN_LIGHT_GRAY = 0x009a9898,
     COL_GRAY        = 0x00808080,
     COL_LIGHT_BLUE  = 0x008080FF,
     COL_LIGHT_GREEN = 0x0080FF80,
@@ -35,6 +36,7 @@ enum {
     COL_YELLOW      = 0x00FFFF00,
     COL_WHITE       = 0x00FFFFFF,
     COL_DARK_GRAY   = 0x00404040,
+    COL_COOL_TEAL   = 0x0000AAAA,
 };  
 
 void init_gui(Framebuffer fb);

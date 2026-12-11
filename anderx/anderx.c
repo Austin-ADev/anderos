@@ -264,13 +264,19 @@ void draw_icon_button(IconButton *icnbtn) {
     draw_rectangle(icnbtn->x, icnbtn->y, icnbtn->w, icnbtn->h, true, border, fill);
 
     // Pick the icon
-    unsigned int *current_icon;
-    if (hovered && mouse_left)
+    // unsigned int *current_icon;
+    // if (hovered && mouse_left)
+    //     current_icon = icnbtn->iconPress;
+    // else if (hovered)
+    //     current_icon = icnbtn->iconHover;
+    // else
+    //     current_icon = icnbtn->icon;
+
+    void *current_icon = icnbtn->icon; 
+    if (hovered && mouse_left && icnbtn->iconPress) 
         current_icon = icnbtn->iconPress;
-    else if (hovered)
+    else if (hovered && icnbtn->iconHover) 
         current_icon = icnbtn->iconHover;
-    else
-        current_icon = icnbtn->icon;
 
     int start_x = icnbtn->x + (icnbtn->w - icnbtn->iconW) / 2;
     int start_y = icnbtn->y + (icnbtn->h - icnbtn->iconH) / 2;

@@ -13,64 +13,34 @@ void init_desktop(Framebuffer fb) {
     draw_desktop();
 }
 
-// void draw_desktop() {
-
-//     const Theme *t = active_theme; 
-//     int current_taskbar_thickness = t->taskbar_thickness;
-
-//     // Define ui elements, then call them
-    
-//     ToggleButton theme_toggle_button = toggle_button_new(20, 80, 150, 100, "Dark Theme", "Light Theme");
-
-
-//     esc_pressed = 0;
-
-//     // Continue main loop forever
-//     for (;;) {
-//         ui_hovered = 0; 
-//         keyboard_poll();
-//         clear_graphics();
-
-
-//         draw_rectangle(0, fb_height() - current_taskbar_thickness, fb_width(), current_taskbar_thickness, true, COL_LIGHT_GRAY, COL_LIGHT_BLUE);
-        
-//         draw_rectangle(10, 30, 300, 150, true, COL_GRAY, COL_DARK_GRAY);
-//         draw_string("Welcome, to AnderOS.!", 10, 10, COL_WHITE);
-
-//         draw_toggle_button(&theme_toggle_button);
-
-
-//         if (theme_toggle_button.isActive) {
-//             active_theme = &light_theme;
-//         }
-
-//         render_mouse();
-
-//         swap_buffers();
-//     }
-// }
-
 
 void draw_desktop() {
     int theme_index = 0;
     active_theme = &dark_theme;
 
     // Create UI elements ONCE outside the loop
+    
+    // Start Button
     Button start_button = button_new(5, 0, 60, 20, "Start");
     
+    // Start Button options
     Button menu_app1 = button_new(0, 0, 100, 25, "Terminal");
     Button menu_app2 = button_new(0, 0, 100, 25, "Settings");
     Button menu_app3 = button_new(0, 0, 100, 25, "Toggle Theme");
 
-    IconButton old_icon = icon_button_new(10, 10, 20, 20, (unsigned int*)clock_icon, (unsigned int*)info_icon, (unsigned int*)restore_icon, 8, 8);
+    IconButton old_icon = icon_button_new(10, 20, 20, 20, (unsigned int*)clock_icon, (unsigned int*)info_icon, (unsigned int*)restore_icon, 8, 8);
     old_icon.format = ICON_THEME;
     
-    IconButton new_icon = icon_button_new(50, 10, 22, 30, (void*)aviation_f117_cursor, NULL, NULL, 18, 26);
+    IconButton new_icon = icon_button_new(50, 20, 22, 30, (void*)aviation_f117_cursor, NULL, NULL, 18, 26);
+    new_icon.format = ICON_COLOR; 
+
+    IconButton new_icon_big = icon_button_new(100, 20, 40, 56, (void*)aviation_f117_cursor_big, NULL, NULL, 34, 50);
     new_icon.format = ICON_COLOR; 
 
     int start_menu_open = 0;
     esc_pressed = 0;
 
+    // Rendering loop
     for (;;) {
         ui_hovered = 0; 
         keyboard_poll();
@@ -83,7 +53,7 @@ void draw_desktop() {
         int screen_w = fb_width();
 
         // BG
-        draw_rectangle(0, 0, screen_w, screen_h, true, t->bg_color, t->bg_color);
+        draw_rectangle(0, 0, screen_w, screen_h, true, t->desktop_bg_border_color, t->desktop_bg_color);
         draw_string("AnderOS Desktop", 10, 10, t->desktop_text_color);
 
         // Taskbar
@@ -118,7 +88,7 @@ void draw_desktop() {
             // Handle Menu Clicks
             if (menu_app3.was_clicked) {
                 theme_index = !theme_index;
-                active_theme = (theme_index == 0) ? &dark_theme : &light_theme;
+                active_theme = (theme_index == 0) ? &dark_theme : &cool_teal;
                 start_menu_open = 0; 
             }
             if (menu_app1.was_clicked || menu_app2.was_clicked) {
@@ -139,6 +109,7 @@ void draw_desktop() {
 
         draw_icon_button(&old_icon);
         draw_icon_button(&new_icon);
+        draw_icon_button(&new_icon_big);
 
         render_mouse();
         swap_buffers();

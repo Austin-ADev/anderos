@@ -9,7 +9,6 @@
 #define MOUSE_DATA_PORT 0x60
 #define MOUSE_STATUS_PORT 0x64
 
-
 volatile int esc_pressed = 0;
 
 // Global variables for packet accumulation
@@ -18,7 +17,6 @@ static signed char mouse_byte[3];
 int mouse_x = 0;
 int mouse_y = 0;
 
-static unsigned int save_buffer[8][8];
 static int old_mouse_x = 0;
 static int old_mouse_y = 0;
 static int cursor_drawn = 0;
@@ -148,6 +146,8 @@ unsigned char mouse_texture_press[8][8] = {
 };
 
 void get_mouse_texture(int x, int y) {
+    const Theme *t = active_theme;
+
     for (int row = 0; row < 8; row++) {
         for (int col = 0; col < 8; col++) {
             unsigned char idx;
@@ -157,6 +157,11 @@ void get_mouse_texture(int x, int y) {
                 idx = mouse_texture_hover[row][col];
             else
                 idx = mouse_texture_default[row][col];
+
+            if (active_theme == &dark_theme || active_theme == &cool_teal) {
+                if (idx == 1) idx = 2;
+                else if (idx == 2) idx = 1;
+            }
 
             if (idx == 0) continue;  // transparent
 
