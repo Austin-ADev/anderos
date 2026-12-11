@@ -61,14 +61,21 @@ void draw_char(char c, int x, int y, unsigned int color) {
         unsigned char row_data = font8x8_basic[(int)c][row];
         for (int col = 0; col < 8; col++) {
             if ((row_data >> (7 - col)) & 1) {
-                back_fb.pixels[((y + row) * (back_fb.pitch / 4)) + (x + col)] = color;
+                
+                // 1. Calculate the exact pixel position
+                int sx = x + col;
+                int sy = y + row;
+
+                // 2. Check if it's inside the screen
+                if (sx >= 0 && sx < (int)fb_width() && sy >= 0 && sy < (int)fb_height()) {
+                    back_fb.pixels[(sy * (back_fb.pitch / 4)) + sx] = color;
+                } 
             }
         }
     }
 }
 
 // Print out string of characters
-
 void draw_string(const char *str, int start_x, int y, unsigned int color) {
     int offset = 0;
 
