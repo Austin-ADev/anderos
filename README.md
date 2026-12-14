@@ -23,7 +23,7 @@ Here's a quick overview:
 | AnderX UI library | In development |
 | Desktop environment | Basic implementation |
 | Color schemes | 3 available |
-| Window manager | In development |
+| Window manager | Basic version, working on it |
 | Full customization system | Planned |
 | 64-bit long mode | Planned |
 
