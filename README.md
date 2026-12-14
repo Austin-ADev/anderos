@@ -43,15 +43,11 @@ This section contains some images of major things.
 
 
 ## Repo structure:
-[anderx/](anderx/): AnderX is my ui/widget library, which also contains the Window Manager.
-<br>
-[andgdi/](andgdi/): My library that contains my primitive functions.
-<br>
-[boot/](boot/): The folder containing the ASM code for booting.
-<br>
-[desktop/](desktop/): The folder containing the basic Desktop Enviroment, and apps.
-<br>
-[kernel.c](kernel.c): kernel entry point; will move into dedicated folder soon.
+* [anderx/](anderx/): AnderX is my ui/widget library, which also contains the Window Manager.
+* [andgdi/](andgdi/): My library that contains my primitive functions.
+* [boot/](boot/): The folder containing the ASM code for booting.
+* [desktop/](desktop/): The folder containing the basic Desktop Enviroment, and apps.
+* [kernel.c](kernel.c): kernel entry point; will move into dedicated folder soon.
 
 
 ## Build and run (Using GRUB and QEMU):
