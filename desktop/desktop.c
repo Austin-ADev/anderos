@@ -28,7 +28,8 @@ void init_desktop(Framebuffer fb) {
     
     // Demo window test
     wm_create_window(100, 100, 250, 150, "Demo window", demo_window_draw);
-    wm_create_window(200, 500, 250, 150, "Demo window", demo_window_draw);
+    wm_create_window(500, 500, 500, 200, "Demo window 2", demo_window_draw);
+    wm_create_window(200, 500, 100, 100, "Demo window 3", demo_window_draw);
 
     // Last
     draw_desktop();

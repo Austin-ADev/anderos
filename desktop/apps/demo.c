@@ -13,30 +13,41 @@
 #include "apps.h"
 #include "../../anderx/anderx.h"
 #include "../../andgdi/andgdi.h"
+#include "../../anderx/wm.h" // Needed for MAX_WINDOWS
+
+// A struct for the app's elements
+typedef struct {
+    Button btn;
+    TextBox textbox;
+} DemoState;
+
+// Create one state for every possible window
+static DemoState states[MAX_WINDOWS]; 
+static int initialized[MAX_WINDOWS] = {0}; // Keeps track of which ones are set up
 
 void demo_window_draw(Window *win) {
-    static Button btn;
-    static TextBox textbox;
-    static int initialized = 0;
+    // Get the state for THIS window using its ID
+    DemoState *state = &states[win->id];
 
-    if (!initialized) {
-        btn = button_new(0, 0, 80, 20, "Click Me");
-        textbox = textbox_new(0, 0, 150, 20, "Type here...");
-        initialized = 1;
+    // If this is the first time drawing this window, set it up!
+    if (!initialized[win->id]) {
+        state->btn = button_new(0, 0, 80, 20, "Click Me");
+        state->textbox = textbox_new(0, 0, 150, 20, "Type here...");
+        initialized[win->id] = 1;
     }
 
-    btn.x = win->x + 10;
-    btn.y = win->y + 25;
+    // Update positions relative to the window
+    state->btn.x = win->x + 10;
+    state->btn.y = win->y + 25;
     
-    textbox.x = win->x + 10;
-    textbox.y = win->y + 55;
+    state->textbox.x = win->x + 10;
+    state->textbox.y = win->y + 55;
 
     // Draw elements
-    draw_button(&btn);
-    draw_textbox(&textbox);
+    draw_button(&state->btn);
+    draw_textbox(&state->textbox);
     
-
-    if (btn.was_clicked) {
+    if (state->btn.was_clicked) {
         // Do something!
     }
 }

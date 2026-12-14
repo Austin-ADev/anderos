@@ -35,6 +35,13 @@ typedef struct {
     unsigned int desktop_text_color;
     unsigned int desktop_bg_color;
     unsigned int desktop_bg_border_color;
+
+    // Window manager
+    unsigned int titlebar_color;
+    unsigned int titlebar_border_color;
+    unsigned int titlebar_color_focus;
+    unsigned int window_body_color;
+    unsigned int window_border_color;
 } Theme;
 
 extern const Theme dark_theme;

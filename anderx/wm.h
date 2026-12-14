@@ -18,7 +18,13 @@
 typedef struct Window Window; 
 typedef void (*WindowDrawFunc)(Window *win);
 
+#define MAX_WINDOWS 20
+
 struct Window {
+    // Identification to make elements unique
+    int id;
+
+    // Self explanatory, ok?
     int x, y, w, h;
     const char *title;
     
@@ -26,17 +32,26 @@ struct Window {
     int is_dragging;
     int drag_offset_x;
     int drag_offset_y;
+    int was_left_down; 
     
-    // UI Elements managed by WM
+    // Window ui elements that the WM controls
     IconButton close_btn;
     Label title_label;
     
-    // The App's draw function!
+    // The window's draw func
     WindowDrawFunc draw_func; 
+
+    void *user_data;
 };
 
+// Start window manager
 void wm_init();
+
+// Window logic
+void wm_focus_window(int index);
 Window* wm_create_window(int x, int y, int w, int h, const char *title, WindowDrawFunc draw_func);
+
+// Call every frame to keep the window working
 void wm_update_and_draw_all();
 
 #endif

@@ -33,6 +33,13 @@ const Theme dark_theme = {
     .desktop_text_color = COL_WHITE,
     .desktop_bg_color = COL_DARK_GRAY,
     .desktop_bg_border_color = COL_BLACK,
+
+    // Window manager
+    .titlebar_color = 0x00007272,
+    .titlebar_border_color = COL_BLACK,
+    .titlebar_color_focus = 0x00005454,
+    .window_body_color = 0x00FFFFFF,
+    .window_border_color = COL_BLACK
 };
 
 const Theme light_theme = {
@@ -55,6 +62,13 @@ const Theme light_theme = {
     .desktop_text_color = COL_BLACK,
     .desktop_bg_color = COL_DARK_GRAY,
     .desktop_bg_border_color = COL_BLACK,
+
+    // Window manager
+    .titlebar_color = 0x00007272,
+    .titlebar_border_color = COL_BLACK,
+    .titlebar_color_focus = 0x00005454,
+    .window_body_color = 0x00FFFFFF,
+    .window_border_color = COL_BLACK
 };
 
 const Theme cool_teal = {
@@ -76,6 +90,13 @@ const Theme cool_teal = {
     .desktop_text_color = COL_BLACK,
     .desktop_bg_color = 0x00237b7b,
     .desktop_bg_border_color = COL_BLACK,
+
+    // Window manager
+    .titlebar_color = 0x00007272,
+    .titlebar_border_color = COL_BLACK,
+    .titlebar_color_focus = 0x00005454,
+    .window_body_color = 0x00FFFFFF,
+    .window_border_color = COL_BLACK
 };
 
 

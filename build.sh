@@ -22,7 +22,6 @@ echo "Assembling 32-bit entry point..."
 nasm -f elf32 boot/entry.asm -o $OUT/entry.o
 
 echo "Compiling C kernel..."
-# Note: We DO NOT list any .h files here!
 gcc -m32 -ffreestanding -fno-pie -O2 -c kernel.c -o $OUT/kernel.o
 gcc -m32 -ffreestanding -fno-pie -O2 -c utils.c  -o $OUT/utils.o
 gcc -m32 -ffreestanding -fno-pie -O2 -c mouse.c  -o $OUT/mouse.o
