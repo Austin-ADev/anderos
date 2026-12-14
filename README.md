@@ -7,7 +7,7 @@ I started wanting to make an OS over a year ago (in july, 2025), but I never got
 My vision for AnderOS is stupidly simple:
 * The entire purpose of AnderOS down to every line of code is to provide the most customizable and complete experience ever designed.
 
-I'll explain customization features later [here](#customization-features), but the goal is to give control to the user. Obviously since AnderOS is currently in the main development process, there is no way to customize *in* the operating system yet, but as the userspace becomes more mature, it will eventually allow a complete, full customization of everything. 
+I'll explain customization features later [here](#customization-features), but the goal is to give control to the user. Obviously since AnderOS is currently in the first development stage, there is no way to customize *in* the operating system yet, but as the userspace becomes more mature, it will eventually allow a complete, full customization of everything. 
 
 ## Repo structure:
 [/anderx](/anderx/): AnderX is my ui/widget library, which also contains the Window Manager.
