@@ -9,6 +9,39 @@ My vision for AnderOS is stupidly simple:
 
 I'll explain customization features later [here](#customization-features), but the goal is to give control to the user. Obviously since AnderOS is currently in the first development stage, there is no way to customize *in* the operating system yet, but as the userspace becomes more mature, it will eventually allow a complete, full customization of everything. 
 
+## Current Status
+
+AnderOS is currently in early development. The kernel, graphics system (AndGDI), UI library (AnderX), and basic desktop environment are being developed.
+
+Here's a quick overview:
+
+| Component | Status |
+|---|---|
+| 32-bit protected mode | Done |
+| Graphics system | Basic implementation |
+| AndGDI graphics library | In development |
+| AnderX UI library | In development |
+| Desktop environment | Basic implementation |
+| Color schemes | 3 available |
+| Window manager | In development |
+| Full customization system | Planned |
+| 64-bit long mode | Planned |
+
+AnderOS is still changing quite often, so expect things to not work, change, or be completely rewritten!
+
+## Gallery
+
+This section contains some images of major things.
+
+<!-- Add screenshots here! Suggested organization:
+- Initial desktop
+- Dark color scheme
+- Light color scheme
+- Cool Teal color scheme
+- Future desktop and window manager milestones
+-->
+
+
 ## Repo structure:
 [/anderx](/anderx/): AnderX is my ui/widget library, which also contains the Window Manager.
 [/andgdi](/andgdi/): My library that contains my primitive functions.
@@ -72,8 +105,60 @@ I get annoyed when plaforms (apps, OSs, ect although websites are more forgivabl
 
 More simply, AnderOS themes are ***visual***, not a color scheme. I plan on having themes from nature based ones where titlebars and taskbars "adapt" to time of day, and the season, to cool looking aviation cockpit themed ones. It will of course support community themes as well. However, since this is down the road, I am getting things from the window manager to the kernel itself done, so these customizations can be applied.
 
+I plan on having themes based on entire ideas, not just a bunch of colors.
+
+Some examples:
+
+**Nature:**
+
+A nature inspired theme with nature looking titlebars, taskbars, icons, and other UI elements. I'm thinking that it could even adapt to the seasons, changing its appearance between spring, summer, autumn, and winter.
+
+**Aviation:**
+
+An aviation-inspired theme with a cockpit-style taskbar, instrument-inspired indicators, custom cursors (I want the F-117 NightHawk to the the default cursor), and window decorations inspired by aircraft cockpits (I love aviation!).
+
+**Time Adaptive:**
+
+I also want to work with themes that adapt to the time of day. Imagine a desktop that changes its appearance throughout the day, from sunrise to afternoon to sunset and eventually nighttime! Titlebars could have gradients, or even animated textures, with moving clouds or something! It could have a stunning picture of a sunset.
+
+These ideas could even be combined! Like the Nature theme could change according to both the season and time of day.
+
+And of course, I want AnderOS to support community-created themes too.
+
+### Customization won't be limited to appearances
+
+I don't want people to pick a cool looking theme and stop there (though they can if they want, but ~boring~).
+
+I want people to customize the desktop as well.
+
+For example, you will be able to:
+
+* Put the taskbar on ANY side of the screen.
+* Put window titlebars on ANY side of their windows.
+* Choose where the window title appears inside the titlebar.
+* Choose where the window buttons (minimize, maximize/restore, close) appear.
+* Customize icons and cursors.
+* Customize titlebar textures and appearances.
+* Combine different color schemes with different themes.
+
+And those are just some examples!
+
+Someone could use the Aviation theme with the Cool Teal color scheme, a taskbar on the left, and window titlebars on the bottom, and the window buttons on the left, while someone else could use Nature with a seasonal appearance, a normal bottom taskbar, and window title in the middle.
+
+**Same OS, different looks**
+
 > [!Important]
-> These features are planned, and are subject to be tweaked. As of December 2026, AnderOS simply has 3 color schemes, and a basic Window Manager!
+> These features are planned, and are *probably* gonna be tweaked. As of December 2026, AnderOS simply has 3 color schemes (Dark, Light, and Cool Teal), and a basic Window Manager with z-ordering, focus, and a close button that doesn't do anything! It also has a basic DE (desktop enviroment, with a toggle color scheme button, and a start button!).
+
+## Documentation:
+[Visit the AnderOS Wiki](https://github.com/Austin-ADev/anderos/wiki) for AnderOS docs (not much there; I'm working on it!).
+
+**Planned Docs:**
+- **AndGDI:** Basic graphics functions and graphical utility functions.
+- **AnderX:** UI things, like: buttons, textboxes, labels, and other ui stuff.
+- **Themes:** Theme guides (gonna change when I introduce actual themes!).
+- **Desktop:** DE stuff, window related stuff, ect.
+- **Kernel:** Kernel layout, and how to use it.
 
 ## What is an OS anyway?
 An `OS`, or `operating system` is basically the bridge between you and your computer hardware. 
