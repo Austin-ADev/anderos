@@ -39,9 +39,9 @@ AnderOS is still changing quite often, so expect things to not work, change, or 
 
 This section contains some images of major things.
 
-![AnderOS Desktop Cool-Teal color scheme](.gallery/cool_teal_wm_demo_dec_14.png) 
+![AnderOS Desktop Cool-Teal color scheme](gallery/cool_teal_wm_demo_dec_14.png) 
 <br>
-![AnderOS Desktop Dark color scheme](.gallery/dark_wm_demo_dec_14.png) 
+![AnderOS Desktop Dark color scheme](gallery/dark_wm_demo_dec_14.png) 
 <!-- Add screenshots here!:
 - Initial desktop
 - Dark color scheme
