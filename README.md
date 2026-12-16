@@ -24,6 +24,7 @@ Here's a quick overview:
 | Desktop environment | Basic implementation |
 | Color schemes | 3 available |
 | Window manager | Basic version, working on it |
+| Process manager | Basic version, but it works! |
 | Full customization system | Planned |
 | 64-bit long mode | Planned |
 
@@ -32,6 +33,7 @@ Here's a quick overview:
 * A minimal Window Manager that supports z ordering and focus, small theming capability;
 * Custom icons via C arrays that switch according to theme;
 * No flickering at all, due to `double-buffering`;
+* Scheduling processes via the process manager, and killing/managing them;
 
 AnderOS is still changing quite often, so expect things to not work, change, or be completely rewritten!
 
@@ -56,7 +58,8 @@ This section contains some images of major things.
 * [andgdi/](andgdi/): My library that contains my primitive functions.
 * [boot/](boot/): The folder containing the ASM code for booting.
 * [desktop/](desktop/): The folder containing the basic Desktop Enviroment, and apps.
-* [kernel.c](kernel.c): kernel entry point; will move into dedicated folder soon.
+* [kernel/](kernel/): kernel code; includes the `kernel_main`, and the pm:
+* [kernel/pm/](kernel/pm/): Process manager; manages processes (can kill processes, yield to the next, switch, ect)
 
 
 ## Build and run (Using GRUB and QEMU):
@@ -107,7 +110,10 @@ winget install qemu.qemu
 ## Immediate Checklist
 - [x] Switch from `VGA 13h` mode
 - [x] Make a **basic** DE (Desktop Enviroment) that can run my windows.
-- [ ] Get the Window Manager done. (Getting there!)
+~~- [ ] Get the Window Manager done. (Getting there!)~~
+- [x] Get a *basic* Window manager done that allows dragging and focus, and ordering.
+- [x] Add a basic Process manager that can manage processes by yielding, killing, spawning, ect
+- [ ] Make WM titlebar buttons work, like closing or minimizing or maximizing/restoring. (In progress!)
 
 ## Customization Features:
 ### My philosophy
