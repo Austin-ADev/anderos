@@ -15,8 +15,7 @@
 
 #include "../andgdi/andgdi.h"
 
-void init_desktop(Framebuffer fb);
-void draw_desktop();
-void exit_desktop();
+void desktop_main(void);
+void exit_desktop(void);
 
 #endif

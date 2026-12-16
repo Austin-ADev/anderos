@@ -10,11 +10,15 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.  
 
-#include "multiboot2.h"
-#include "andgdi/andgdi.h"
-#include "mouse.h"
-#include "utils.h"
-#include "desktop/desktop.h"
+#include "pm/pm.h"
+#include "../multiboot2.h"
+#include "../andgdi/andgdi.h"
+#include "../anderx/anderx.h"
+#include "../anderx/wm.h"
+#include "../mouse.h"
+#include "../utils.h"
+#include "../desktop/desktop.h"
+#include "../desktop/apps/apps.h"
 
 void serial_write_hex(const char *label, unsigned int val) {
     serial_write(label);
@@ -69,19 +73,28 @@ void kernel_main(unsigned int magic, unsigned int mbi) {
                 .height = fb_tag->height,
                 .pitch  = fb_tag->pitch
             };
-            init_desktop(fb);
 
-            // serial_write("init_gui done\r\n");
-            break;
+            init_gui(fb);
+            mouse_init();
+            wm_init();
+
+            pm_init();
+            pm_spawn(desktop_main);   // PID 1, slot 0
+            pm_spawn(demo_main);   // PID 2, slot 1
+            int a = pm_spawn(demo_main2);   // PID 3, slot 2
+            pm_spawn(demo_main3);   // PID 4, slot 3
+
+            pm_yield(); 
+
         }
 
-        // Protect against infinite loop if size is 0
+        // Protect against infinite loop if it is 0
         if (size == 0) {
             serial_write("ERROR: tag size 0\r\n");
             break;
         }
 
-        // Advance to next tag (size is 8-byte aligned)
+        // Advance to next tag
         tag_ptr = (unsigned int *)((char *)tag_ptr + ((size + 7) & ~7));
     }
 

@@ -17,6 +17,9 @@
 
 
 void demo_window_draw(Window *win);
+void demo_main(void);
+void demo_main2(void);
+void demo_main3(void);
 
 
 #endif

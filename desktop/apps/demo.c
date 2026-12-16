@@ -14,6 +14,7 @@
 #include "../../anderx/anderx.h"
 #include "../../andgdi/andgdi.h"
 #include "../../anderx/wm.h" // Needed for MAX_WINDOWS
+#include "../../kernel/pm/pm.h"
 
 // A struct for the app's elements
 typedef struct {
@@ -49,5 +50,26 @@ void demo_window_draw(Window *win) {
     
     if (state->btn.was_clicked) {
         // Do something!
+    }
+}
+
+void demo_main(void) {
+    wm_create_window(100, 100, 250, 150, "Demo Window", demo_window_draw);
+    for (;;) {
+        pm_yield();
+    }
+}
+
+void demo_main2(void) {
+    wm_create_window(200, 200, 250, 150, "Demo Window 2", demo_window_draw);
+    for (;;) {
+        pm_yield();
+    }
+}
+
+void demo_main3(void) {
+    wm_create_window(300, 300, 250, 150, "Demo Window 3", demo_window_draw);
+    for (;;) {
+        pm_yield();
     }
 }

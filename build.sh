@@ -22,7 +22,9 @@ echo "Assembling 32-bit entry point..."
 nasm -f elf32 boot/entry.asm -o $OUT/entry.o
 
 echo "Compiling C kernel..."
-gcc -m32 -ffreestanding -fno-pie -O2 -c kernel.c -o $OUT/kernel.o
+nasm -f elf32 kernel/pm/switch.asm -o $OUT/switch.o
+gcc -m32 -ffreestanding -fno-pie -O2 -c kernel/kernel.c -o $OUT/kernel.o
+gcc -m32 -ffreestanding -fno-pie -O2 -c kernel/pm/pm.c -o $OUT/pm.o
 gcc -m32 -ffreestanding -fno-pie -O2 -c utils.c  -o $OUT/utils.o
 gcc -m32 -ffreestanding -fno-pie -O2 -c mouse.c  -o $OUT/mouse.o
 gcc -m32 -ffreestanding -fno-pie -O2 -c icons.c  -o $OUT/icons.o
@@ -32,14 +34,16 @@ gcc -m32 -ffreestanding -fno-pie -O2 -c anderx/anderx.c  -o $OUT/anderx.o
 gcc -m32 -ffreestanding -fno-pie -O2 -c anderx/themes.c  -o $OUT/themes.o
 gcc -m32 -ffreestanding -fno-pie -O2 -c anderx/wm.c  -o $OUT/wm.o
 gcc -m32 -ffreestanding -fno-pie -O2 -c desktop/desktop.c -o $OUT/desktop.o
+
+# Apps:
 gcc -m32 -ffreestanding -fno-pie -O2 -c desktop/apps/demo.c -o $OUT/demo.o
 
 echo "Linking..."
 ld -m elf_i386 -T linker.ld -o $OUT/kernel.elf \
-   $OUT/multiboot_header.o $OUT/entry.o $OUT/kernel.o \
+   $OUT/multiboot_header.o $OUT/entry.o $OUT/kernel.o $OUT/pm.o $OUT/switch.o \
    $OUT/utils.o $OUT/mouse.o $OUT/andgdi.o \
    $OUT/anderx.o $OUT/themes.o $OUT/wm.o $OUT/icons.o \
-   $OUT/desktop.o $OUT/demo.o $OUT/font.o
+   $OUT/desktop.o $OUT/font.o $OUT/demo.o
 
 echo "Building ISO..."
 rm -rf /tmp/anderos-iso

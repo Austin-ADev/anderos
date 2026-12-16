@@ -282,3 +282,34 @@ void serial_write(const char *str) {
         outb(0x3F8, *str++);
     }
 }
+
+void serial_write_int(int n) {
+    char buf[12];
+    int i = 0;
+    
+    // Handle 0 and negative numbers
+    if (n == 0) {
+        serial_write("0");
+        return;
+    }
+    if (n < 0) {
+        serial_write("-");
+        n = -n;
+    }
+    
+    // Extract numbers
+    while (n > 0) {
+        buf[i++] = '0' + (n % 10);
+        n /= 10;
+    }
+    
+    // Reverse the digits as they get written backwards
+    char out[12];
+    int j = 0;
+    while (i > 0) {
+        out[j++] = buf[--i];
+    }
+    out[j] = '\0';
+    
+    serial_write(out);
+}

@@ -11,6 +11,8 @@
 // GNU General Public License for more details.  
 
 #include "desktop.h"
+#include "../kernel/kernel.h"
+#include "../kernel/pm/pm.h"
 #include "apps/apps.h"
 #include "../andgdi/andgdi.h"
 #include "../anderx/anderx.h"
@@ -20,23 +22,7 @@
 #include "../mouse.h"
 #include "../utils.h"
 
-void init_desktop(Framebuffer fb) {
-    init_gui(fb);
-    mouse_init();
-
-    wm_init();
-    
-    // Demo window test
-    wm_create_window(100, 100, 250, 150, "Demo window", demo_window_draw);
-    wm_create_window(500, 500, 500, 200, "Demo window 2", demo_window_draw);
-    wm_create_window(200, 500, 100, 100, "Demo window 3", demo_window_draw);
-
-    // Last
-    draw_desktop();
-}
-
-
-void draw_desktop() {
+void desktop_main() {
     int theme_index = 0;
     active_theme = &dark_theme;
 
@@ -120,7 +106,7 @@ void draw_desktop() {
                 start_menu_open = 0; 
             }
 
-            // Click-Away Logic
+            // Click off Logic
             if (mouse_left && !point_in_rect(mouse_x, mouse_y, menu_x, menu_y, menu_w, menu_h) 
                 && !point_in_rect(mouse_x, mouse_y, start_button.x, start_button.y, start_button.w, start_button.h)) {
                 static int last_mouse = 0;
@@ -139,6 +125,9 @@ void draw_desktop() {
 
         render_mouse();
         swap_buffers();
+
+        // Yield to the next process
+        pm_yield();
     }
 }
 

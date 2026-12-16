@@ -47,5 +47,6 @@ void uptime();
 
 void serial_init();
 void serial_write(const char *str);
+void serial_write_int(int n);
 
 #endif

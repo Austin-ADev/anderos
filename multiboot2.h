@@ -13,10 +13,10 @@
 #pragma once
 
 struct mb2_framebuffer_tag {
-    unsigned int type;      // 8
+    unsigned int type;
     unsigned int size;
     unsigned int addr_lo;   // lower 32 bits of physical address
-    unsigned int addr_hi;   // upper 32 bits (will be 0 for you)
+    unsigned int addr_hi;   // upper 32 bits of physical address
     unsigned int pitch;
     unsigned int width;
     unsigned int height;
