@@ -27,18 +27,27 @@ Here's a quick overview:
 | Full customization system | Planned |
 | 64-bit long mode | Planned |
 
+**What you could see *today***:
+* A basic Desktop enviroment with a small UI widget library, and a classic start button that can toggle themes;
+* A minimal Window Manager that supports z ordering and focus, small theming capability;
+* Custom icons via C arrays that switch according to theme;
+* No flickering at all, due to `double-buffering`;
+
 AnderOS is still changing quite often, so expect things to not work, change, or be completely rewritten!
 
 ## Gallery
 
 This section contains some images of major things.
 
+![AnderOS Desktop Cool-Teal color scheme](gallery/cool_teal_wm_demo_dec_14.png) 
+<br>
+![AnderOS Desktop Dark color scheme](gallery/dark_wm_demo_dec_14.png) 
 <!-- Add screenshots here!:
 - Initial desktop
 - Dark color scheme
 - Light color scheme
 - Cool Teal color scheme
-- Future desktop and window manager milestones
+- Future desktop and window manager
 -->
 
 
@@ -146,7 +155,7 @@ And those are just some examples!
 
 Someone could use the Aviation theme with the Cool Teal color scheme, a taskbar on the left, and window titlebars on the bottom, and the window buttons on the left, while someone else could use Nature with a seasonal appearance, a normal bottom taskbar, and window title in the middle.
 
-**Same OS, different looks**
+**Same OS, different style**
 
 > [!Important]
 > These features are planned, and are *probably* gonna be tweaked. As of December 2026, AnderOS simply has 3 color schemes (Dark, Light, and Cool Teal), and a basic Window Manager with z-ordering, focus, and a close button that doesn't do anything! It also has a basic DE (desktop enviroment, with a toggle color scheme button, and a start button!).
@@ -156,37 +165,10 @@ Someone could use the Aviation theme with the Cool Teal color scheme, a taskbar 
 
 **Planned Docs:**
 - **AndGDI:** Basic graphics functions and graphical utility functions.
-- **AnderX:** UI things, like: buttons, textboxes, labels, and other ui stuff.
+- **AnderX:** UI things, like: buttons, textboxes, labels, and other ui stuff. Also contains the Window Manager
 - **Themes:** Theme guides (gonna change when I introduce actual themes!).
 - **Desktop:** DE stuff, window related stuff, ect.
 - **Kernel:** Kernel layout, and how to use it.
-
-## What is an OS anyway?
-An `OS`, or `operating system` is basically the bridge between you and your computer hardware. 
-
-#### According to the [OSDev Wiki](https://wiki.osdev.org/Introduction), an `operating system` is:
-software controlling the operation of a computer system and its resources. Among other things, there's one very important criteria common to all operating systems:
-
-> [They must be] Capable of loading and executing user programs providing standardized (hardware-independent) input / output interface for them.
-
-Major functions of operating systems may include:
-
-* Managing memory and other system resources.
-* Imposing security and access policies.
-* Scheduling and multiplexing processes and threads.
-* Launching and closing user programs dynamically.
-* Providing a basic user interface and application programmer interface.
-
-An operating system is not:
-
-* The computer hardware.
-* A specific application such as a word processor, web browser or game.
-* A development environment (though some OSes, such as UCSD Pascal or Smalltalk-80, incorporate an interpreter and IDE).
-* A graphical user interface (though many modern operating systems incorporate a GUI as part of the OS).
-
-While most operating systems are distributed with such tools, they are not themselves a necessary part of the OS.
-
-(Thanks for the description, [OSDev Wiki](https://wiki.osdev.org/Introduction)!)
 
 ## History of AnderOS (really brief):
 I've done a good bit of researching, and I started off with a really basic 16 bit operating system, written in `asm`. It is just a shell, but it helped deepen my understanding of how operating systems work. You can view it in the [/16bit-real-time](/../../tree/16bit-real-time/) branch.
@@ -194,3 +176,6 @@ I've done a good bit of researching, and I started off with a really basic 16 bi
 I then swapped to 32 bit `protected mode` which gives more memory management and protectment capibilities to the `CPU`. It also typically adds `privilege rings (0-3)`, which restricts processes from doing things they shouldn't. The "protected" part comes from the CPU being able to prevent one process accessing other memory illegally, which is where the kernel rings (0-3) come in.
 I was also using VGA 13h (320px by 200px max, and a 256 color palette), as it is stupidly easy to use. December 10th (2026) I made the big switch to a more modern approach which will give AnderOS access to more colors, and much higher resolutions. The only downside to this is that I have to use GRUB (GRand Unified Bootloader) unless I want to spend weeks making my own complete bootloader -- not happening anytime soon.
 Along with that, in the future I will also switch to 64 bit `long mode`, which allows more RAM (memory) than 32 bit's 4GB. 
+
+> [!Note]
+> If you're not sure what an operating system is, check out the [OSDev Wiki](https://wiki.osdev.org/Introduction)
