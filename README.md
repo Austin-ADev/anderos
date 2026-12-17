@@ -30,7 +30,7 @@ Here's a quick overview:
 
 **What you could see *today***:
 * A basic Desktop enviroment with a small UI widget library, and a classic start button that can toggle themes;
-* A minimal Window Manager that supports z ordering and focus, small theming capability;
+* A minimal Window Manager that supports z ordering and focus, small theming capability, and opening and closing windows;
 * Custom icons via C arrays that switch according to theme;
 * No flickering at all, due to `double-buffering`;
 * Scheduling processes via the process manager, and killing/managing them;
