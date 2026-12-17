@@ -18,7 +18,7 @@
 typedef struct Window Window; 
 typedef void (*WindowDrawFunc)(Window *win);
 
-#define MAX_WINDOWS 20
+#define MAX_WINDOWS 100
 
 struct Window {
     // Identification to make elements unique

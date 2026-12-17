@@ -17,7 +17,7 @@
 #define NULL 0
 #endif
 
-#define MAX_PROCS 16
+#define MAX_PROCS 32
 #define STACK_SIZE 4096
 
 // Process states

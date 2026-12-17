@@ -13,7 +13,6 @@
 #ifndef DESKTOP_H
 #define DESKTOP_H
 
-#include "../andgdi/andgdi.h"
 
 void desktop_main(void);
 void exit_desktop(void);

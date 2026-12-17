@@ -22,7 +22,8 @@
 
 void serial_write_hex(const char *label, unsigned int val) {
     serial_write(label);
-    char buf[9]; // 8 hex digits + null terminator
+    // 8 hex digits and null terminator (nothing)
+    char buf[9];
     for (int i = 7; i >= 0; i--) {
         buf[i] = "0123456789ABCDEF"[(val >> ((7 - i) * 4)) & 0xF];
     }
@@ -47,7 +48,7 @@ void kernel_main(unsigned int magic, unsigned int mbi) {
         for (;;) { __asm__ volatile("hlt"); }
     }
 
-    // The first tag is at mbi + 8 (skipping total_size and reserved)
+    // serial write tag pointer at mbi + 8 (skipping total_size and reserved)
     unsigned int *tag_ptr = (unsigned int *)(mbi + 8);
 
     for (;;) {
@@ -78,11 +79,10 @@ void kernel_main(unsigned int magic, unsigned int mbi) {
             mouse_init();
             wm_init();
 
+            // Initialize process manager, and then start the desktop, then yield
             pm_init();
-            pm_spawn(desktop_main);   // PID 1, slot 0
-            pm_spawn(demo_main);   // PID 2, slot 1
-            int a = pm_spawn(demo_main2);   // PID 3, slot 2
-            pm_spawn(demo_main3);   // PID 4, slot 3
+            // PID 1, slot 0
+            pm_spawn(desktop_main);
 
             pm_yield(); 
 

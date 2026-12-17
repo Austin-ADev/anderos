@@ -11,16 +11,18 @@
 // GNU General Public License for more details.   
 
 #include "wm.h"
+#include "../kernel/pm/pm.h"
 #include "anderx.h"
 #include "themes.h"
 #include "../andgdi/andgdi.h"
-#include "../desktop/desktop.h"
 #include "../icons.h"
 #include "../mouse.h"
 #include "../utils.h"
 
 static Window windows[MAX_WINDOWS];
 static int window_count = 0;
+
+static int pending_destroy = -1;
 
 // Start window manager
 void wm_init() {
@@ -168,10 +170,20 @@ void wm_update_and_draw_all() {
         // Draw close button
         draw_icon_button(&win->close_btn);
 
+        if (win->close_btn.was_clicked) {
+            pending_destroy = i;
+        }
+
         // Call the app's draw function
         if (win->draw_func) {
             win->draw_func(win);
         
         }
+    }
+
+    if (pending_destroy >= 0) {
+        pm_kill(windows[pending_destroy].owner_pid);
+        wm_destroy_window(pending_destroy);
+        pending_destroy = -1;
     }
 }
