@@ -54,6 +54,14 @@ int pm_spawn(void (*entry)(void)) {
         return -1;
     }
 
+    // Reap
+    for (int i = 0; i < MAX_PROCS; i++) {
+        if ((procs[i].state == PROC_UNUSED || procs[i].state == PROC_DEAD) && i != current_pid) {
+            slot = i;
+            break;
+        }
+    }
+
     procs[slot].pid = next_pid++;
     procs[slot].state = PROC_READY;
     procs[slot].entry = entry;

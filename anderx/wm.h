@@ -42,6 +42,9 @@ struct Window {
     WindowDrawFunc draw_func; 
 
     void *user_data;
+
+    // Process id (pid)
+    int owner_pid;
 };
 
 // Start window manager

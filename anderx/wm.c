@@ -84,7 +84,17 @@ Window* wm_create_window(int x, int y, int w, int h, const char *title, WindowDr
     win->was_left_down = 0;
     win->user_data = NULL;
 
+    // set process id:
+    win->owner_pid = pm_current_pid();
+
     return win;
+}
+
+static void wm_destroy_window(int index) {
+    for (int i = index; i < window_count - 1; i++) {
+        windows[i] = windows[i + 1];
+    }
+    window_count--;
 }
 
 // Call this every frame!
